@@ -1,0 +1,4 @@
+#!/bin/zsh
+
+# cat file into clipboard
+cat $@ | xclip -sel clip
