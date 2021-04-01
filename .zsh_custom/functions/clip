@@ -1,4 +1,10 @@
 #!/bin/zsh
 
-# cat file into clipboard
+# Cat file into clipboard
+#
+# Usage:
+# clip [file]
+#
+# or pipe stdin:
+# echo "foo" | clip
 cat $@ | xclip -sel clip
