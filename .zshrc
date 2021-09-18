@@ -23,7 +23,10 @@ plugins=(
   virtualenv
   conda
   fzf
+  asdf
 )
+
+
 
 # Load oh-my-zsh
 source $ZSH/oh-my-zsh.sh
