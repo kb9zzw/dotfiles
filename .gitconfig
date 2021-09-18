@@ -3,7 +3,7 @@
   email = kb9zzw@gmail.com
 [core]
   editor = vim
-  exlcudesfile = ~/.gitignore
+  excludesFile = ~/.gitignore
 [push]
   default = matching
 [merge]
