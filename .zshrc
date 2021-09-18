@@ -26,6 +26,8 @@ plugins=(
   asdf
 )
 
+
+
 # Load oh-my-zsh
 source $ZSH/oh-my-zsh.sh
 
