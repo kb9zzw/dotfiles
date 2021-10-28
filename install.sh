@@ -56,19 +56,20 @@ EOF
 
 # initialize fzf
 init_fzf() {
-  FZF="${FZF_SRC:-https://github.com/junegunn/fzf.git}"
+  FZF_SRC="${FZF_SRC:-https://github.com/junegunn/fzf.git}"
 
   if [ ! -d "${HOME}/.fzf" ]; then
-    git clone --depth 1 "${FZF}" ~/.fzf
+    git clone --depth 1 "${FZF_SRC}" ~/.fzf
     ~/.fzf/install --all --no-update-rc
   fi
 }
 
 init_oh_my_zsh() {
+  OMZ_SRC=${OMZ_SRC:-https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh}
   if [ ! -d "${HOME}/.oh-my-zsh" ]; then
     export KEEP_ZSHRC="yes"
     export RUNZSH="no"
-    sh -c "$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh)"
+    sh -c "$(curl -fsSL ${OMZ_SRC})"
   fi
 }
 

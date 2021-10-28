@@ -1,50 +1,20 @@
-let run_bundle_install = 0
-
-if !isdirectory(expand("~/.vim/bundle/Vundle.vim/"))
-  silent !echo "Installing Vundle..."
-  silent !mkdir -p ~/.vim/bundle
-  silent !git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
-  let run_bundle_install = 1
-endif
-
 set nocompatible
 filetype off
 
-set rtp+=~/.vim/bundle/Vundle.vim/
-call vundle#begin()
+" source if file exists
+function! SourceIfExists(file)
+  if filereadable(expand(a:file))
+    execute 'source '.a:file
+  endif
+endfunction
 
-" Let vundle manage vundle
-Plugin 'VundleVim/Vundle.Vim'
-
-" Vundles
-Plugin 'airblade/vim-gitgutter'
-Plugin 'godlygeek/tabular'
-Plugin 'rodjek/vim-puppet'
-Plugin 'davidhalter/jedi-vim'
-Plugin 'scrooloose/nerdtree'
-Plugin 'scrooloose/nerdcommenter'
-Plugin 'scrooloose/syntastic'
-Plugin 'tpope/vim-surround'
-Plugin 'ervandew/supertab'
-Plugin 'plasticboy/vim-markdown'
-Plugin 'chase/vim-ansible-yaml'
-Plugin 'tpope/vim-fugitive'
-Plugin 'itchyny/lightline.vim'
-Plugin 'vim-ruby/vim-ruby'
-Plugin 'dense-analysis/ale'
-Plugin 'hashivim/vim-terraform'
-Plugin 'editorconfig/EditorConfig'
-
-call vundle#end()
-
-" install plugins
-if run_bundle_install == 1
-  :PluginInstall
-
-  silent !echo ""
-  silent !echo "Vim is now ready."
-  :cq
+" profile-specific config
+let g:profile = "default"
+if $PROFILE != ''
+  let g:profile = $PROFILE
 endif
+let g:vimprofile = $HOME . "/.vimrc." . g:profile
+call SourceIfExists(g:vimprofile)
 
 " set leader to space
 let mapleader = "\<Space>"
@@ -157,3 +127,6 @@ hi MatchParen cterm=bold ctermfg=11 ctermbg=NONE gui=bold guifg=gold guibg=NONE
 " search
 hi Search cterm=NONE ctermfg=0 ctermbg=11 gui=NONE guifg=black guibg=#ffff00
 hi IncSearch cterm=NONE ctermfg=0 ctermbg=7 gui=NONE guifg=black guibg=#c0c0c0
+
+" load local vimrc if exists
+call SourceIfExists("~/.vimrc.local")
