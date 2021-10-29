@@ -16,11 +16,11 @@ EOF
 }
 
 dotfiles() {
-  /usr/bin/git --git-dir=$HOME/.dotfiles --work-tree=$HOME $@
+  git --git-dir=$HOME/.dotfiles --work-tree=$HOME $@
 }
 
 backup() {
-  echo "Backing up existing files to ~/.dotfiles-backup"
+  echo "Backing up existing files to $HOME/.dotfiles-backup"
   for file in $(dotfiles checkout $DOTFILES_LOCAL_BRANCH 2>&1 | egrep "^\s+" | awk '{print $1}'); do
     mkdir -p $HOME/.dotfiles-backup/$(dirname $file)
     mv -f $HOME/$file $HOME/.dotfiles-backup/$file
@@ -41,7 +41,7 @@ install() {
 !install.sh
 EOF
 
-  # exclude macosx only config
+    # exclude macosx only config
     if [[ $OSTYPE != darwin* ]]; then
       cat >> $HOME/.dotfiles/info/sparse-checkout << EOF
 !Library
@@ -58,33 +58,41 @@ EOF
 init_fzf() {
   FZF_SRC="${FZF_SRC:-https://github.com/junegunn/fzf.git}"
 
-  if [ ! -d "${HOME}/.fzf" ]; then
-    git clone --depth 1 "${FZF_SRC}" ~/.fzf
-    ~/.fzf/install --all --no-update-rc
+  if [ ! -d "$HOME/.fzf" ]; then
+    git clone --depth 1 "$FZF_SRC" $HOME/.fzf
+    $HOME/.fzf/install --all --no-update-rc
   fi
 }
 
 init_oh_my_zsh() {
   OMZ_SRC=${OMZ_SRC:-https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh}
-  if [ ! -d "${HOME}/.oh-my-zsh" ]; then
+  if [ ! -d "$HOME/.oh-my-zsh" ]; then
     export KEEP_ZSHRC="yes"
     export RUNZSH="no"
-    sh -c "$(curl -fsSL ${OMZ_SRC})"
+    sh -c "$(curl -fsSL $OMZ_SRC)"
+  fi
+}
+
+init_asdf() {
+  ASDF_SRC=${ASDF_SRC:-https://github.com/asdf-vm/asdf.git}
+  ASDF_BRANCH=${ASDF_BRANCH:-master}
+  if [ ! -d "$HOME/.asdf" ]; then
+    git clone $ASDF_SRC $HOME/.asdf --branch $ASDF_BRANCH
   fi
 }
 
 # initialze vim
 init_vim() {
   if command -v vim &> /dev/null && \
-    ! [ -d "${HOME}/.vim/bundle/Vundle.vim" ]; then
-    vim || [ -d "${HOME}/.vim/bundle/Vundle.vim" ]
+    ! [ -d "$HOME/.vim/bundle/Vundle.vim" ]; then
+    vim || [ -d "$HOME/.vim/bundle/Vundle.vim" ]
   fi
 }
 
 # initialize vscode
 init_vscode() {
   if command -v code &> /dev/null && \
-    ! [ -d "${HOME}/.vscode/extensions" ]; then
+    ! [ -d "$HOME/.vscode/extensions" ]; then
     $HOME/.local/bin/vscode_extensions 
   fi
 }
@@ -95,6 +103,7 @@ install
 init_fzf
 init_oh_my_zsh
 init_vim
+init_asdf
 init_vscode
 
 banner
