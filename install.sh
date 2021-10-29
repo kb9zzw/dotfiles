@@ -84,7 +84,7 @@ init_asdf() {
   # install plugins
   source $HOME/.asdf/asdf.sh
   for plugin in $(cat $HOME/.asdf.plugins.$PROFILE); do
-    asdf plugin install $plugin
+    asdf plugin add $plugin
   done
 }
 
