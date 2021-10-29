@@ -20,6 +20,16 @@ dotfiles() {
   git --git-dir=$HOME/.dotfiles --work-tree=$HOME $@
 }
 
+error_exit() {
+  echo $1
+  exit ${2:-1}
+}
+
+preflight() {
+  command -v git > /dev/null || error_exit "ERROR: git not found, install git and try again."
+  command -v curl > /dev/null || error_exit "ERROR: curl not found, install curl and try again."
+}
+
 backup() {
   echo "Backing up existing files to $HOME/.dotfiles-backup"
   for file in $(dotfiles checkout $DOTFILES_LOCAL_BRANCH 2>&1 | egrep "^\s+" | awk '{print $1}'); do
@@ -29,6 +39,7 @@ backup() {
 }
 
 install() {
+  preflight
   if [ ! -d $HOME/.dotfiles ]; then
     mkdir -p $HOME/.dotfiles
     git init --bare $HOME/.dotfiles
