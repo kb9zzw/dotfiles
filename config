@@ -3,7 +3,7 @@ DOTFILES_SRC=https://gitlab.com/kb9zzw/dotfiles.git
 DOTFILES_BRANCH=master
 
 # Fuzzy Find
-FZF_ENABLED=1
+FZF_ENABLED=0
 FZF_SRC=https://github.com/junegunn/fzf.git
 
 # Oh My ZSH

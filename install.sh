@@ -67,6 +67,7 @@ EOF
 
 # initialize fzf
 init_fzf() {
+  if ! $FZF_ENABLED; then return 0; fi
   if [ ! -d "$HOME/.fzf" ]; then
     git clone --depth 1 "$FZF_SRC" $HOME/.fzf
     $HOME/.fzf/install --all --no-update-rc
@@ -74,6 +75,7 @@ init_fzf() {
 }
 
 init_omz() {
+  if ! $OMZ_ENABLED; then return 0; fi
   if [ ! -d "$HOME/.oh-my-zsh" ]; then
     export KEEP_ZSHRC="yes"
     export RUNZSH="no"
@@ -82,6 +84,7 @@ init_omz() {
 }
 
 init_asdf() {
+  if ! $ASDF_ENABLED; then return 0; fi
   if [ ! -d "$HOME/.asdf" ]; then
     git clone $ASDF_SRC $HOME/.asdf --branch $ASDF_BRANCH
   fi
