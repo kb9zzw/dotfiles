@@ -1,5 +1,6 @@
 #!/bin/bash
 
+PROFILE=${PROFILE:-default}
 DOTFILES=$(dirname "$0")
 DOTFILES_LOCAL_SRC=${DOTFILES_SRC:-https://gitlab.com/kb9zzw/dotfiles.git}
 DOTFILES_LOCAL_BRANCH=${DOTFILES_BRANCH:-master}
@@ -79,6 +80,12 @@ init_asdf() {
   if [ ! -d "$HOME/.asdf" ]; then
     git clone $ASDF_SRC $HOME/.asdf --branch $ASDF_BRANCH
   fi
+
+  # install plugins
+  source $HOME/.asdf/asdf.sh
+  for plugin in $(cat $HOME/.asdf.plugins.$PROFILE); do
+    asdf plugin install $plugin
+  done
 }
 
 # initialze vim
