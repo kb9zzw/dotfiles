@@ -1,9 +1,6 @@
 #!/bin/bash
 
-PROFILE=${PROFILE:-default}
 DOTFILES=$(dirname "$0")
-DOTFILES_LOCAL_SRC=${DOTFILES_SRC:-https://gitlab.com/kb9zzw/dotfiles.git}
-DOTFILES_LOCAL_BRANCH=${DOTFILES_BRANCH:-master}
 
 banner() {
 cat <<"EOF"
@@ -51,6 +48,7 @@ install() {
 !LICENSE
 !README.md
 !install.sh
+!config*
 EOF
 
     # exclude macosx only config
@@ -115,14 +113,21 @@ init_vscode() {
   fi
 }
 
-install
+main() {
+  if [ -e "config.$PROFILE" ]; then
+    source config.$PROFILE
+  else
+    source config
+  fi
 
-# Post-processing
-init_fzf
-init_oh_my_zsh
-init_vim
-init_asdf
-init_vscode
+  install
+  init_fzf
+  init_omz
+  init_vim
+  init_asdf
+  init_vscode
+  banner
+  echo "Installed!"
+}
 
-banner
-echo "Installed!"
+main
