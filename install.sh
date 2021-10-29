@@ -1,6 +1,7 @@
 #!/bin/bash
 
 DOTFILES=$(dirname "$0")
+export PROFILE=${PROFILE:-default}
 
 banner() {
 cat <<"EOF"
@@ -66,16 +67,13 @@ EOF
 
 # initialize fzf
 init_fzf() {
-  FZF_SRC="${FZF_SRC:-https://github.com/junegunn/fzf.git}"
-
   if [ ! -d "$HOME/.fzf" ]; then
     git clone --depth 1 "$FZF_SRC" $HOME/.fzf
     $HOME/.fzf/install --all --no-update-rc
   fi
 }
 
-init_oh_my_zsh() {
-  OMZ_SRC=${OMZ_SRC:-https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh}
+init_omz() {
   if [ ! -d "$HOME/.oh-my-zsh" ]; then
     export KEEP_ZSHRC="yes"
     export RUNZSH="no"
@@ -84,8 +82,6 @@ init_oh_my_zsh() {
 }
 
 init_asdf() {
-  ASDF_SRC=${ASDF_SRC:-https://github.com/asdf-vm/asdf.git}
-  ASDF_BRANCH=${ASDF_BRANCH:-master}
   if [ ! -d "$HOME/.asdf" ]; then
     git clone $ASDF_SRC $HOME/.asdf --branch $ASDF_BRANCH
   fi
