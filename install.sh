@@ -65,7 +65,7 @@ EOF
   dotfiles checkout $DOTFILES_BRANCH
 }
 
-# initialize fzf
+# initialize fuzzy find
 init_fzf() {
   if [ $FZF_ENABLED -eq 0 ]; then return 0; fi
   if [ ! -d "$HOME/.fzf" ]; then
@@ -74,6 +74,7 @@ init_fzf() {
   fi
 }
 
+# initialize oh my zsh
 init_omz() {
   if [ $OMZ_ENABLED -eq 0 ]; then return 0; fi
   if [ ! -d "$HOME/.oh-my-zsh" ]; then
@@ -83,6 +84,7 @@ init_omz() {
   fi
 }
 
+# initialize asdf
 init_asdf() {
   if [ $ASDF_ENABLED -eq 0 ]; then return 0; fi
   if [ ! -d "$HOME/.asdf" ]; then
@@ -91,7 +93,7 @@ init_asdf() {
 
   # install plugins
   source $HOME/.asdf/asdf.sh
-  for plugin in $(cat $HOME/.asdf.plugins.$PROFILE); do
+  for plugin in $ASDF_PLUGINS; do
     asdf plugin add $plugin
   done
 }
