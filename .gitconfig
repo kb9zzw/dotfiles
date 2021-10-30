@@ -6,6 +6,8 @@
   excludesFile = ~/.gitignore
 [push]
   default = matching
+[pull]
+  rebase = false
 [merge]
   tool = vimdiff
 [alias]
