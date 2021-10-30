@@ -30,7 +30,7 @@ preflight() {
 
 backup() {
   echo "Backing up existing files to $HOME/.dotfiles-backup"
-  for file in $(dotfiles checkout $DOTFILES_LOCAL_BRANCH 2>&1 | egrep "^\s+" | awk '{print $1}'); do
+  for file in $(dotfiles checkout $DOTFILES_BRANCH 2>&1 | egrep "^\s+" | awk '{print $1}'); do
     mkdir -p $HOME/.dotfiles-backup/$(dirname $file)
     mv -f $HOME/$file $HOME/.dotfiles-backup/$file
   done
@@ -41,7 +41,7 @@ install() {
   if [ ! -d $HOME/.dotfiles ]; then
     mkdir -p $HOME/.dotfiles
     git init --bare $HOME/.dotfiles
-    dotfiles remote add origin $DOTFILES_LOCAL_SRC
+    dotfiles remote add origin $DOTFILES_SRC
     dotfiles config --local core.sparseCheckout true
     dotfiles config --local status.showUntrackedFiles no
     cat > $HOME/.dotfiles/info/sparse-checkout <<EOF
@@ -60,9 +60,9 @@ EOF
 EOF
     fi
   fi
-  dotfiles fetch origin $DOTFILES_LOCAL_BRANCH
+  dotfiles fetch origin $DOTFILES_BRANCH
   backup
-  dotfiles checkout $DOTFILES_LOCAL_BRANCH
+  dotfiles checkout $DOTFILES_BRANCH
 }
 
 # initialize fzf
