@@ -9,12 +9,39 @@ function! SourceIfExists(file)
 endfunction
 
 " profile-specific config
-let g:profile = "default"
 if $PROFILE != ''
   let g:profile = $PROFILE
+else
+  let g:profile = 'default'
 endif
-let g:vimprofile = $HOME . "/.vimrc." . g:profile
-call SourceIfExists(g:vimprofile)
+
+let g:run_bundle_install = 0
+
+if !isdirectory(expand("~/.vim/bundle/Vundle.vim/"))
+  silent !echo "Installing Vundle..."
+  silent !mkdir -p ~/.vim/bundle
+  execute '!git clone ${VUNDLE_SRC:-https://github.com/VundleVim/Vundle.vim.git} ~/.vim/bundle/Vundle.vim'
+  let g:run_bundle_install = 1
+endif
+
+set rtp+=~/.vim/bundle/Vundle.vim/
+call vundle#begin()
+
+" Let vundle manage vundle
+Plugin 'VundleVim/Vundle.Vim'
+
+" Vundles
+call SourceIfExists('~/.vundle.'.g:profile)
+call vundle#end()
+
+" install plugins
+if g:run_bundle_install == 1
+  :PluginInstall
+
+  silent !echo ""
+  silent !echo "Vim is now ready."
+  :cq
+endif
 
 " set leader to space
 let mapleader = "\<Space>"
