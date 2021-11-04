@@ -19,7 +19,7 @@ dprune() { docker system prune -af; }
 # Shell login to container
 dsh() { docker exec -i -t $1 /bin/bash; }
 
-# docker machine
+# Docker Machine
 dm() {
   local cmd=$1
   local machine=${2:-default}
