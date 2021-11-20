@@ -1,0 +1,1 @@
+[ -e $HOME/.nerd-is-docker ] && alias docker="nerdctl"
