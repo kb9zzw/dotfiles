@@ -32,6 +32,9 @@ trimhost() {
   fi
 }
 
+# customized hostname
+MY_HOSTNAME=${MY_HOSTNAME:-$HOSTNAME}
+
 # Load git prompt
 # centos
 if [ -f /usr/share/git-core/contrib/completion/git-prompt.sh ]
@@ -102,11 +105,11 @@ set_prompt() {
   fi
 
   # Prompt
-  PS1="${USERSTRING}@${HOSTNAME} ${MY_EXIT_STATUS}${MY_VENV}${MY_CONDA_ENV}${MY_CWD}${MYGITPROMPT}\n${PS1_MARK}${MY_COLORRESET} "
+  PS1="${USERSTRING}@${MY_HOSTNAME} ${MY_EXIT_STATUS}${MY_VENV}${MY_CONDA_ENV}${MY_CWD}${MYGITPROMPT}\n${PS1_MARK}${MY_COLORRESET} "
   PS2="${PS2_MARK}${MY_COLORRESET} "
 
   # Window title
-  echo -ne "\033]0;${HOSTNAME%%.*}"; echo -ne "\007"
+  echo -ne "\033]0;${MY_HOSTNAME%%.*}"; echo -ne "\007"
 
   # append history immediately
   history -a
