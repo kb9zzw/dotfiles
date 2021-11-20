@@ -2,8 +2,7 @@ set nocompatible
 filetype off
 
 " disable incessant beeping
-set noerrorbells
-set novisualbell
+set belloff=all
 
 " source if file exists
 function! SourceIfExists(file)
