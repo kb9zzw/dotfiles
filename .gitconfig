@@ -1,9 +1,7 @@
-[user]
-  name = kb9zzw
-  email = kb9zzw@gmail.com
 [core]
   editor = vim
   excludesFile = ~/.gitignore
+  autocrlf = input
 [push]
   default = matching
 [pull]
