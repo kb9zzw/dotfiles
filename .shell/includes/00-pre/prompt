@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # if zsh, ignore this file since prompt is controlled by theme
-[ -n "$ZSH_NAME" ] && exit 0
+if [ -n "$ZSH_NAME" ]; then
 
 # color settings
 export CLICOLOR=''
@@ -117,3 +117,5 @@ set_prompt() {
 
 # Dynamic prompt
 PROMPT_COMMAND=set_prompt
+
+fi
