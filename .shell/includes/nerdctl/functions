@@ -1,5 +1,12 @@
 #!/bin/bash
 
+# docker aliased to nerdctl
+nerdctl-is-docker() {
+  rm -f $HOME/.podman-is-docker
+  touch $HOME/.nerdctl-is-docker
+  alias docker="nerdctl"
+}
+
 # Stop all containers
 nstopall() { nerdctl stop $* $(nerdctl ps -q -a); }
 

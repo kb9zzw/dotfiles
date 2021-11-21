@@ -1,4 +1,11 @@
-#!/bin/bash
+#!/bin/env bash
+
+# Resets docker to be docker, not nerdctl or podman
+docker-is-docker() {
+ rm -f $HOME/.nerdctl-is-docker
+ rm -f $HOME/.podman-is-docker
+ unalias docker
+}
 
 # Stop all containers
 dstopall() { docker stop $* $(docker ps -q -a); }
