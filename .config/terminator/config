@@ -1,6 +1,7 @@
 [global_config]
   title_transmit_bg_color = "#003ac8"
   enabled_plugins = "LaunchpadCodeURLHandler,LaunchpadBugURLHandler,APTURLHandler,Logger,TerminalShot"
+  suppress_multiple_term_dialog = True
 [keybindings]
 [profiles]
   [[default]]

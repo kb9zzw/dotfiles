@@ -1,11 +1,14 @@
 export ZSH="$HOME/.oh-my-zsh"
-export ZSH_CUSTOM=~/.zsh_custom
+export ZSH_CUSTOM=$HOME/.shell
 
 # Theme
 ZSH_THEME="kb9zzw"
 
 # Workspaces
 export WORKSPACE=$HOME/workspace
+
+# No beeps
+unsetopt BEEP
 
 # Autoload compinit
 autoload -U compinit
@@ -30,7 +33,7 @@ plugins=(
 source $ZSH/oh-my-zsh.sh
 
 # ZSH includes
-ZSH_INCLUDES=$HOME/.zsh_custom/includes
+ZSH_INCLUDES=$ZSH_CUSTOM/includes
 
 while read -r file; do
   source "$file"

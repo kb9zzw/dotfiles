@@ -49,7 +49,7 @@ install() {
 !LICENSE
 !README.md
 !install.sh
-!config*
+!dotfiles.cfg
 EOF
 
     # exclude macosx only config

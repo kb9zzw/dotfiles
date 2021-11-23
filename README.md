@@ -38,10 +38,6 @@ under the home directory with a few exceptions (this file and the `install.sh` s
 
 Any pre-exsitsing files of the same name will be copied to `~/.dotfiles-backup`, then replaced.
 
-Bash config is found in `.bash_profile` and `.bash_custom`.  This is organized by topic.  Any file placed in the `.bash_custom/includes` directory will be sourced from `.bash_profile`.
-
-ZSH config is found in `.zshrc` and `.zsh_custom`. Any file placed in the `.zsh_custom/includes` dir will be sourced from `.zshrc`
-
 ## MacOSX
 
 Files that are specific for MacOSX are excluded from other operating systems using Git sparse checkouts.  This behavior is controlled by the `install.sh` script.

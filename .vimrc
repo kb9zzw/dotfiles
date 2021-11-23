@@ -1,6 +1,9 @@
 set nocompatible
 filetype off
 
+" disable incessant beeping
+set belloff=all
+
 " source if file exists
 function! SourceIfExists(file)
   if filereadable(expand(a:file))

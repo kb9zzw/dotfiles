@@ -4,7 +4,7 @@
 export INIT_CONDA=false
 
 # Include bash config
-BASH_INCLUDES=~/.bash_custom/includes
+BASH_INCLUDES=~/.shell/includes
 while read -r file; do
   source "$file"
 done < <(find ${BASH_INCLUDES} -type f)
