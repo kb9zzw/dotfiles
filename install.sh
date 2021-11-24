@@ -28,20 +28,10 @@ preflight() {
   command -v curl > /dev/null || error_exit "ERROR: curl not found, install curl and try again."
 }
 
-backup() {
-  echo "Backing up existing files to $HOME/.dotfiles-backup"
-  for file in $(dotfiles checkout $DOTFILES_BRANCH 2>&1 | egrep "^\s+" | awk '{print $1}'); do
-    mkdir -p $HOME/.dotfiles-backup/$(dirname $file)
-    mv -f $HOME/$file $HOME/.dotfiles-backup/$file
-  done
-}
-
 install() {
   preflight
   if [ ! -d $HOME/.dotfiles ]; then
-    mkdir -p $HOME/.dotfiles
-    git init --bare $HOME/.dotfiles
-    dotfiles remote add origin $DOTFILES_SRC
+    git clone --bare $DOTFILES_SRC $HOME/.dotfiles
     dotfiles config --local core.sparseCheckout true
     dotfiles config --local status.showUntrackedFiles no
     cat > $HOME/.dotfiles/info/sparse-checkout <<EOF
@@ -49,7 +39,7 @@ install() {
 !LICENSE
 !README.md
 !install.sh
-!dotfiles.cfg
+!dotfiles.*cfg
 EOF
 
     # exclude macosx only config
@@ -60,9 +50,7 @@ EOF
 EOF
     fi
   fi
-  dotfiles fetch origin $DOTFILES_BRANCH
-  backup
-  dotfiles checkout $DOTFILES_BRANCH
+  dotfiles checkout -f
 }
 
 # initialize fuzzy find
@@ -115,10 +103,10 @@ init_vscode() {
 }
 
 main() {
-  if [ -e "config.$PROFILE" ]; then
-    source config.$PROFILE
+  if [ -e "dotfiles.$PROFILE.cfg" ]; then
+    source dotfiles.$PROFILE.cfg
   else
-    source config
+    source dotfiles.cfg
   fi
 
   install
