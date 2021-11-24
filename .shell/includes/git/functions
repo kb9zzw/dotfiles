@@ -20,9 +20,9 @@ git-fix-author() {
 # upload ssh token to gitlab
 gitlab-upload-ssh-token() {
   local api="${GITLAB_API:-https://gitlab.com/api/v4}"
-  local key="$HOME/.ssh/id_ed25519.pub"
-  local key_name="$USER@$HOSTNAME"
-  local private_token=$(cat $HOME/.gitlab.pat 2> /dev/null)
+  local key="${GITLAB_SSH_KEY:-$HOME/.ssh/id_ed25519.pub}"
+  local key_name="$USER@$HOST"
+  local private_token=${GITLAB_TOKEN}
 
   if [ -z "$private_token" ]; then
     if [ -n $ZSH_NAME ]; then
