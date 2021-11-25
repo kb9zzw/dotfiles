@@ -84,6 +84,7 @@ init_omz() {
   if [ ! -d "$HOME/.oh-my-zsh" ]; then
     export KEEP_ZSHRC="yes"
     export RUNZSH="no"
+    export CHSH="no"
     sh -c "$(curl -fsSL $OMZ_SRC)"
   fi
 }
