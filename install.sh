@@ -1,7 +1,23 @@
 #!/bin/bash
 
-DOTFILES=$(dirname "$0")
-export PROFILE=${PROFILE:-default}
+# default config
+DOTFILES_CFG=${DOTFILES_CFG:-dotfiles.cfg}
+DOTFILES_SRC=${DOTFILES_SRC:-https://gitlab.com/kb9zzw/dotfiles.git}
+DOTFILES_BRANCH=${DOTFILES_BRANCH:-master}
+
+# Fuzzy Find
+FZF_ENABLED=${FZF_ENABLED:-1}
+FZF_SRC=https://github.com/junegunn/fzf.git
+
+# Oh My ZSH
+OMZ_ENABLED=${OMZ_ENABLED:-1}
+OMZ_SRC=${OMZ_SRC:-https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh}
+
+# ASDF
+ASDF_ENABLED=${ASDF_ENABLED:-1}
+ASDF_SRC=${ASDF_SRC:-https://github.com/asdf-vm/asdf.git}
+ASDF_BRANCH=${ASDF_BRANCH:-master}
+ASDF_PLUGINS=${ASDF_PLUGINS:-python terraform java nodejs kubectl helm cf oc}
 
 banner() {
 cat <<"EOF"
@@ -68,6 +84,7 @@ init_omz() {
   if [ ! -d "$HOME/.oh-my-zsh" ]; then
     export KEEP_ZSHRC="yes"
     export RUNZSH="no"
+    export CHSH="no"
     sh -c "$(curl -fsSL $OMZ_SRC)"
   fi
 }
@@ -103,10 +120,12 @@ init_vscode() {
 }
 
 main() {
-  if [ -e "dotfiles.$PROFILE.cfg" ]; then
+  if [ -e "$DOTFILES_CFG" ]; then
+    source $DOTFILES_CFG
+  elif [ -e "dotfiles.$PROFILE.cfg" ]; then
     source dotfiles.$PROFILE.cfg
-  else
-    source dotfiles.cfg
+  else 
+    true
   fi
 
   install
