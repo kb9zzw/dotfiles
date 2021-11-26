@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# create a new script from a template
+new-script() {
+  local template=${1:-bash}
+  local name=${2:-new-script.sh}
+  cat ~/.shell/templates/$template.tmpl | sed 's/%%SCRIPT_NAME%%/$name/g' > $name
+}
