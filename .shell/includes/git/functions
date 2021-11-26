@@ -16,23 +16,3 @@ git-fix-author() {
   fi
   ' --tag-name-filter cat -- --branches --tags
 }
-
-# upload ssh token to gitlab
-gitlab-upload-ssh-token() {
-  local api="${GITLAB_API:-https://gitlab.com/api/v4}"
-  local key="$HOME/.ssh/id_ed25519.pub"
-  local key_name="$USER@$HOSTNAME"
-  local private_token=$(cat $HOME/.gitlab.pat 2> /dev/null)
-
-  if [ -z "$private_token" ]; then
-    if [ -n $ZSH_NAME ]; then
-      # zsh
-      read "private_token?private token: "
-    else
-      # bash
-      read -p "private token: " private_token
-    fi
-  fi
-
-  curl --data "private_token=$private_token&title=$key_name&key=$(cat $key)" "$api/user/keys"
-}

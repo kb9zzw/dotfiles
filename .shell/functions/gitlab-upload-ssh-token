@@ -1,0 +1,93 @@
+#!/bin/bash
+
+# defaults
+gitlab_api="https://gitlab.com/api/v4"
+title="$USER@$HOSTNAME"
+key_file="$HOME/.ssh/id_ed25519.pub"
+expires_at=$(date -d '1 year' --iso=seconds)
+
+if [ -e "~/.gitlab_pat" ]; then
+  private_token=$(cat ~/.gitlab_pat)
+fi
+
+error_exit() {
+  echo ${1:-$0: an error occurred} >&2
+  exit ${2:-1}
+}
+
+usage() {
+  cat<<EOF
+usage: $(basename $0) [args]
+
+arguments:
+  -h                  Print usage and exit
+  -v                  Verbose output
+  -a [gitlab_api]     URL of the gitlab api
+  -p [private_token]  Gitlab personal API token
+  -t [title]          Title assigned to the key
+  -f [key_file]       The SSH public key file to upload
+  -e [expires_at]     Set an expiration date for the key in ISO 8601 format (YYYY-MM-DDTHH:MM:SSZ)
+EOF
+}
+
+optstring=":hva:p:t:f:e:"
+
+while getopts ${optstring} arg; do
+  case ${arg} in 
+    h)
+      usage
+      exit 0
+      ;;
+    v)
+      verbose=true
+      ;;
+    a)
+      gitlab_api=${OPTARG}
+      ;;
+    p)
+      private_token=${OPTARG}
+      ;;
+    t)
+      title=${OPTARG}
+      ;;
+    f)
+      key_file=${OPTARG}
+      ;;
+    e)
+      expires_at=${OPTARG}
+      ;;
+    :)
+      error_exit "$0: must supply an argument to -${OPTARG}." 1
+      ;;
+    ?)
+      usage
+      error_exit "$0: invalid option: -${OPTARG}" 2
+      ;;
+  esac
+done
+
+# verbose mode
+if [ -n "$verbose" ]; then
+  set -x
+fi
+
+# check for key_file
+if [ ! -e "$key_file" ]; then
+  error_exit "$0: key file not found: $key_file" 3
+else
+  key=$(cat $key_file)
+fi
+
+# prompt for private token if not provided
+if [ -z "$private_token" ]; then
+  read -sp "Enter personal access token: " private_token
+  echo
+fi
+
+# upload to gitlab
+curl -X POST \
+  -F "private_token=${private_token}" \
+  -F "title=${title}" \
+  -F "key=${key}" \
+  -F "expires_at=${expires_at}" \
+  ${gitlab_api}/user/keys
