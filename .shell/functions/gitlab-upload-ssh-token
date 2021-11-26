@@ -80,7 +80,13 @@ fi
 
 # prompt for private token if not provided
 if [ -z "$private_token" ]; then
-  read -sp "Enter personal access token: " private_token
+  if [ -n $ZSH_NAME ]; then
+    # zsh
+    read -s "private_token?Enter personal access token: "
+  else
+    # bash
+    read -sp "Enter personal access token: " private_token
+  fi
   echo
 fi
 
