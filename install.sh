@@ -54,8 +54,9 @@ install() {
 /*
 !LICENSE
 !README.md
-!install.sh
+!install*
 !dotfiles.*cfg
+!**/*.ps1
 EOF
 
     # exclude macosx only config
