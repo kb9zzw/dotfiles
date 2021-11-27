@@ -1,7 +1,10 @@
 # Powershell profile
 
-$PWSH_INCLUDES=@("$HOME\.powershell")
+$PWSH_INCLUDES="$HOME\.shell"
 
-Foreach ($file in $PWSH_INCLUDES) {
-  . $file
-}
+# include powershell files
+Get-ChildItem -Path $PWSH_INCLUDES -Recurse -Filter "*.ps1" |
+  ForEach-Object {
+    Write-Object $_.FullName
+    . $_.FullName
+  }
