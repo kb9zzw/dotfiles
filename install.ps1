@@ -2,7 +2,6 @@ $global:DOTFILES_SRC = "https://gitlab.com/kb9zzw/dotfiles.git"
 $global:DOTFILES_BRANCH = "wsl"
 
 Function dotfiles() {
-  write-host $args
   git --git-dir=$HOME\.dotfiles --work-tree=$HOME $args
 }
 
@@ -12,11 +11,6 @@ Function install() {
     dotfiles config --local core.sparseCheckout true
     dotfiles config --local status.showUntrackedFiles no
     dotfiles sparse-checkout set !/* **/*.ps1 !install.ps1 .gitignore .gitconfig
-
-
-    #    $NoSparse = @"
-    #"@
-    #Write-Output $NoSparse > $HOME\.dotfiles\info\sparse-checkout
     dotfiles checkout -f 
   }
 }
