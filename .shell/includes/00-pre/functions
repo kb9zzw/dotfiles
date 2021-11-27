@@ -2,7 +2,10 @@
 
 # create a new script from a template
 new-script() {
-  local template=${1:-bash}
-  local name=${2:-new-script.sh}
-  cat ~/.shell/templates/$template.tmpl | sed 's/%%SCRIPT_NAME%%/$name/g' > $name
+  local SCRIPT_NAME=${1:-new-script.sh}
+  local TEMPLATE=${2:-bash}
+  [ -e "$SCRIPT_NAME" ] && echo "$SCRIPT_NAME already exists" && return 1
+  echo "creating $SCRIPT_NAME from $TEMPLATE template"
+  sed "s/%%SCRIPT_NAME%%/$SCRIPT_NAME/g" < $HOME/.shell/templates/$TEMPLATE.tmpl > $SCRIPT_NAME
+  chmod +x $SCRIPT_NAME
 }
