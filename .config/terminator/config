@@ -8,8 +8,10 @@
     background_darkness = 0.9
     background_type = transparent
     cursor_color = "#aaaaaa"
+    font = Monospace 12
     scrollbar_position = hidden
     scrollback_lines = 10000
+    use_system_font = False
   [[BigDark]]
     cursor_color = "#aaaaaa"
     font = Monospace Regular 24
@@ -25,8 +27,10 @@
     use_system_font = False
   [[NonTransparent]]
     cursor_color = "#aaaaaa"
+    font = Monospace 12
     scrollbar_position = hidden
     scrollback_lines = 10000
+    use_system_font = False
 [layouts]
   [[default]]
     [[[child1]]]
