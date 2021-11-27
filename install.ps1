@@ -11,7 +11,7 @@ Function install() {
     git clone --bare $global:DOTFILES_SRC --branch $global:DOTFILES_BRANCH $HOME\.dotfiles
     dotfiles config --local core.sparseCheckout true
     dotfiles config --local status.showUntrackedFiles no
-    dotfiles sparse-checkout set !/* .gitignore .gitconfig **/*.ps1
+    dotfiles sparse-checkout set !/* Documents .powershell .gitignore .gitconfig
 
 
     #    $NoSparse = @"

@@ -1,6 +1,7 @@
 # Powershell profile
 
-# Dotfiles function
-Function dotfiles() {
-  git --git-dir=$HOME\.dotfiles --work-tree=$HOME $args
+$PWSH_INCLUDES=@("$HOME\.powershell")
+
+Foreach ($file in $PWSH_INCLUDES) {
+  . $file
 }
