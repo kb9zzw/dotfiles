@@ -1,7 +1,23 @@
 #!/bin/bash
 
-DOTFILES=$(dirname "$0")
-export PROFILE=${PROFILE:-default}
+# default config
+DOTFILES_CFG=${DOTFILES_CFG:-dotfiles.cfg}
+DOTFILES_SRC=${DOTFILES_SRC:-https://gitlab.com/kb9zzw/dotfiles.git}
+DOTFILES_BRANCH=${DOTFILES_BRANCH:-master}
+
+# Fuzzy Find
+FZF_ENABLED=${FZF_ENABLED:-1}
+FZF_SRC=https://github.com/junegunn/fzf.git
+
+# Oh My ZSH
+OMZ_ENABLED=${OMZ_ENABLED:-1}
+OMZ_SRC=${OMZ_SRC:-https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh}
+
+# ASDF
+ASDF_ENABLED=${ASDF_ENABLED:-1}
+ASDF_SRC=${ASDF_SRC:-https://github.com/asdf-vm/asdf.git}
+ASDF_BRANCH=${ASDF_BRANCH:-master}
+ASDF_PLUGINS=${ASDF_PLUGINS:-python terraform java nodejs kubectl helm cf oc}
 
 banner() {
 cat <<"EOF"
@@ -28,28 +44,19 @@ preflight() {
   command -v curl > /dev/null || error_exit "ERROR: curl not found, install curl and try again."
 }
 
-backup() {
-  echo "Backing up existing files to $HOME/.dotfiles-backup"
-  for file in $(dotfiles checkout $DOTFILES_BRANCH 2>&1 | egrep "^\s+" | awk '{print $1}'); do
-    mkdir -p $HOME/.dotfiles-backup/$(dirname $file)
-    mv -f $HOME/$file $HOME/.dotfiles-backup/$file
-  done
-}
-
 install() {
   preflight
   if [ ! -d $HOME/.dotfiles ]; then
-    mkdir -p $HOME/.dotfiles
-    git init --bare $HOME/.dotfiles
-    dotfiles remote add origin $DOTFILES_SRC
+    git clone --bare $DOTFILES_SRC $HOME/.dotfiles
     dotfiles config --local core.sparseCheckout true
     dotfiles config --local status.showUntrackedFiles no
     cat > $HOME/.dotfiles/info/sparse-checkout <<EOF
 /*
 !LICENSE
 !README.md
-!install.sh
-!dotfiles.cfg
+!install*
+!dotfiles.*cfg
+!**/*.ps1
 EOF
 
     # exclude macosx only config
@@ -60,9 +67,7 @@ EOF
 EOF
     fi
   fi
-  dotfiles fetch origin $DOTFILES_BRANCH
-  backup
-  dotfiles checkout $DOTFILES_BRANCH
+  dotfiles checkout -f
 }
 
 # initialize fuzzy find
@@ -80,6 +85,7 @@ init_omz() {
   if [ ! -d "$HOME/.oh-my-zsh" ]; then
     export KEEP_ZSHRC="yes"
     export RUNZSH="no"
+    export CHSH="no"
     sh -c "$(curl -fsSL $OMZ_SRC)"
   fi
 }
@@ -115,10 +121,12 @@ init_vscode() {
 }
 
 main() {
-  if [ -e "config.$PROFILE" ]; then
-    source config.$PROFILE
-  else
-    source config
+  if [ -e "$DOTFILES_CFG" ]; then
+    source $DOTFILES_CFG
+  elif [ -e "dotfiles.$PROFILE.cfg" ]; then
+    source dotfiles.$PROFILE.cfg
+  else 
+    true
   fi
 
   install
