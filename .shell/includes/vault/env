@@ -2,7 +2,7 @@
 
 VAULT=${VAULT:-$HOME/.local/bin/vault}
 
-if [ -e "$VAULT" ]; then
+if [ -e "$VAULT" ] && [ -n "$ZSH_NAME" ]; then
   # setup vault autocomplete
   export VAULT
   autoload -U +X bashcompinit && bashcompinit
