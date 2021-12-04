@@ -1,9 +1,9 @@
-#!/bin/env bash
+#!/bin/bash
 
 # %%SCRIPT_NAME%%
 #
-# Description:
-# Author:
+# Description: bash template script
+# Author: kb9zzw <kb9zzw@gmail.com>
 
 # runtime options
 set -e -o pipefail
@@ -36,8 +36,17 @@ log() {
 
   if [[ ${log_levels[$severity]} -ge ${log_levels[$LOG_LEVEL]} ]]
   then
-    echo "[$(date --iso=seconds)] $(basename $0) : $severity: $msg"
+    echo "[$(date --iso=seconds)] $(basename $0) : $severity: $msg" >&2
   fi
+}
+
+# log error an exit
+error_exit() {
+  log "error_exit called" DEBUG
+  local msg=${1:-"an error occurred"}
+  local code=${2:-1}
+  log "$msg" ERROR 
+  exit $code
 }
 
 # always called on exit
@@ -52,8 +61,8 @@ usage: $(basename $0) [args]
 
 arguments:
   -h          Print usage and exit
-  -a [arg_a]  Argument A
-  -b [arg_b]  Argument B
+  -a [arg_a]  Argument A (default: $arg_a)
+  -b [arg_b]  Argument B (default: $arg_b)
 EOF
 }
 
@@ -75,14 +84,11 @@ parse_args() {
         arg_b=${OPTARG}
         ;;
       :)
-        log "must supply an argument to -${OPTARG}" ERROR
-        exit 1
+        error_exit "must supply an argument to -${OPTARG}" 1
         ;;
       ?)
         usage
-        echo
-        log "invalid argument: -${OPTARG}" ERROR
-        exit 2
+        error_exit "invalid argument: -${OPTARG}" 2
         ;;
     esac
   done
@@ -94,9 +100,6 @@ main() {
 
   # parse arguments
   parse_args "$@"
-
-  # verbose mode
-  [ -n "$verbose" ] && set -x
 
   # main script
   log "Argument A: $arg_a" INFO
