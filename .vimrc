@@ -160,3 +160,7 @@ hi IncSearch cterm=NONE ctermfg=0 ctermbg=7 gui=NONE guifg=black guibg=#c0c0c0
 
 " load local vimrc if exists
 call SourceIfExists("~/.vimrc.local")
+
+" neovim redefines Y as yy... which while more correct, conflicts with 30 years 
+" of muscle memory.  Make it old-school.
+nnoremap Y Y
