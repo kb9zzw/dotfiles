@@ -1,6 +1,7 @@
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_CUSTOM=$HOME/.shell
 
+
 # Theme
 ZSH_THEME="kb9zzw"
 
@@ -42,3 +43,7 @@ done < <(find ${ZSH_INCLUDES} -type f)
 # Include local config, if available
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 true
+
+if command -v starship >& /dev/null; then
+  eval "$(starship init zsh)"
+fi
