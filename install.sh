@@ -3,7 +3,7 @@
 # default config
 DOTFILES_CFG=${DOTFILES_CFG:-dotfiles.cfg}
 DOTFILES_SRC=${DOTFILES_SRC:-https://gitlab.com/kb9zzw/dotfiles.git}
-DOTFILES_BRANCH=${DOTFILES_BRANCH:-master}
+DOTFILES_BRANCH=${DOTFILES_BRANCH:-main}
 
 # Fuzzy Find
 FZF_ENABLED=${FZF_ENABLED:-1}
