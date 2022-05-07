@@ -30,3 +30,4 @@ error_symbol = "[‣](bold red)"
 
 [status]
 disabled = false
+format = "[$symbol $status]($style)"
