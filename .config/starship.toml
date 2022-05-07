@@ -1,3 +1,5 @@
+continuation_prompt = "[◦](bright-white)"
+
 [aws]
 disabled = true
 
@@ -24,3 +26,7 @@ trim_at = "."
 [character]
 success_symbol = "[‣](bold green)"
 error_symbol = "[‣](bold red)"
+
+[status]
+disabled = false
+symbol = ""
