@@ -1,4 +1,5 @@
 continuation_prompt = "[◦](bright-white) "
+right_format = """$status"""
 
 [aws]
 disabled = true
@@ -29,4 +30,3 @@ error_symbol = "[‣](bold red)"
 
 [status]
 disabled = false
-symbol = ""
