@@ -17,7 +17,7 @@ format = "[$user]($style)"
 
 [hostname]
 ssh_only = false
-format = "[$hostname](bold green) "
+format = "[@$hostname](bold green) "
 style = "bold dimmed green"
 trim_at = "."
 
