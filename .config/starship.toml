@@ -1,0 +1,26 @@
+[aws]
+disabled = true
+
+[cmd_duration]
+disabled = true
+
+[directory]
+style = "bold blue"
+read_only = ""
+truncation_symbol = ".../"
+
+[username]
+show_always = true
+style_user = "bold green"
+style_root = "bold red"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+format = "[$hostname](bold green) "
+style = "bold dimmed green"
+trim_at = "."
+
+[character]
+success_symbol = "[‣](bold green)"
+error_symbol = "[‣](bold red)"
