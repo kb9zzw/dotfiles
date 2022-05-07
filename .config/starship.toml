@@ -28,6 +28,9 @@ trim_at = "."
 success_symbol = "[‣](bold green)"
 error_symbol = "[‣](bold red)"
 
+[python]
+symbol = " "
+
 [status]
 disabled = false
 format = "[$symbol $status]($style)"
