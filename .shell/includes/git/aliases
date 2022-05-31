@@ -1,5 +1,5 @@
 # turn off autocorrect for git
-alias git="nocorrect git"
+command -v nocorrect > /dev/null 2>&1 && alias git="nocorrect git"
 
 alias g="git"
 alias gss="git status"
