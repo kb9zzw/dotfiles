@@ -14,3 +14,7 @@ fi
 if command -v starship > /dev/null 2>&1; then
   eval "$(starship init bash)"
 fi
+
+# Include local config, if available
+[ -f "$HOME/.bashrc.local" ] && source ~/.bashrc.local
+true

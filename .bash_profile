@@ -10,5 +10,5 @@ while read -r file; do
 done < <(find ${BASH_INCLUDES} -type f)
 
 # Include local config, if available
-[ -f "$HOME/.bashrc.local" ] && source ~/.bashrc.local
+[ -f "$HOME/.bash_profile.local" ] && source ~/.bash_profile.local
 true
