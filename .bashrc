@@ -5,16 +5,15 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
-# If not running interactively, don't do anything
-[[ $- != *i* ]] && return
-
-[ -e $HOME/.bash_profile ] && . $HOME/.bash_profile
-
-# starship
-if command -v starship > /dev/null 2>&1; then
-  eval "$(starship init bash)"
+# Source local definitions
+if [ -f ~/.bashrc.local ]; then
+  . ~/.bashrc.local
 fi
 
-# Include local config, if available
-[ -f "$HOME/.bashrc.local" ] && source ~/.bashrc.local
-true
+# If not running interactively, don't do anything else
+[[ $- != *i* ]] && return
+
+# Source profile
+if [ -f $HOME/.bash_profile ]; then
+  . $HOME/.bash_profile
+fi

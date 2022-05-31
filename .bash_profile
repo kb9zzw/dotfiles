@@ -9,6 +9,12 @@ while read -r file; do
   source "$file"
 done < <(find ${BASH_INCLUDES} -type f)
 
-# Include local config, if available
-[ -f "$HOME/.bash_profile.local" ] && source ~/.bash_profile.local
-true
+# starship
+if command -v starship > /dev/null 2>&1; then
+  eval "$(starship init bash)"
+fi
+
+# Source local profile, if available
+if [ -f "$HOME/.bash_profile.local" ]; then
+  . $HOME/.bash_profile.local
+fi
