@@ -1,6 +1,9 @@
 export ZSH="$HOME/.oh-my-zsh"
 export ZSH_CUSTOM=$HOME/.shell
 
+# dotfiles settings
+[ -f "$HOME/.dotfiles_settings" ] && source "$HOME/.dotfiles_settings"
+true
 
 # Theme
 ZSH_THEME="kb9zzw"

@@ -5,6 +5,11 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
+# Source dotfiles settings
+if [ -f ~/.dotfiles_settings ]; then
+  . ~/.dotfiles_settings
+fi
+
 # Source local definitions
 if [ -f ~/.bashrc.local ]; then
   . ~/.bashrc.local

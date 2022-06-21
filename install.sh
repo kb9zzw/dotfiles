@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# default config
-DOTFILES_CFG=${DOTFILES_CFG:-dotfiles.cfg}
+# default settings
+DOTFILES_PROFILE=${DOTFILES_PROFILE:-default}
 DOTFILES_SRC=${DOTFILES_SRC:-https://gitlab.com/kb9zzw/dotfiles.git}
 DOTFILES_BRANCH=${DOTFILES_BRANCH:-main}
 
@@ -68,6 +68,9 @@ EOF
     fi
   fi
   dotfiles checkout -f
+
+  # dotfiles settings
+  echo "export DOTFILES_PROFILE=$DOTFILES_PROFILE" > $HOME/.dotfiles_settings
 }
 
 # initialize fuzzy find
@@ -130,6 +133,8 @@ main() {
   fi
 
   install
+  source $HOME/.dotfiles_settings
+
   init_fzf
   init_omz
   init_vim

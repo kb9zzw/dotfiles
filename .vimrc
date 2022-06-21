@@ -9,8 +9,8 @@ function! SourceIfExists(file)
 endfunction
 
 " profile-specific config
-if $PROFILE != ''
-  let g:profile = $PROFILE
+if $DOTFILES_PROFILE != ''
+  let g:profile = $DOTFILES_PROFILE
 else
   let g:profile = 'default'
 endif
