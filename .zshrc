@@ -43,9 +43,12 @@ while read -r file; do
   source "$file"
 done < <(find ${ZSH_INCLUDES} -type f)
 
-# Include local config, if available
-[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
-true
+# Include local definitions, if available
+for profile in "$DOTFILES_PROFILE local"; do
+  if [ -f "$HOME/.zshrc.$profile" ]; then
+    source "$HOME/.zshrc.$profile"
+  fi
+done
 
 if command -v starship >& /dev/null; then
   eval "$(starship init zsh)"

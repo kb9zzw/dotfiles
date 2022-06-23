@@ -14,7 +14,9 @@ if command -v starship > /dev/null 2>&1; then
   eval "$(starship init bash)"
 fi
 
-# Source local profile, if available
-if [ -f "$HOME/.bash_profile.local" ]; then
-  . $HOME/.bash_profile.local
-fi
+# Source local definitions, if available
+for profile in "$DOTFILES_PROFILE local"; do
+  if [ -f "$HOME/.bash_profile.$profile" ]; then
+    . $HOME/.bash_profile.$profile
+  fi
+done

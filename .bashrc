@@ -11,14 +11,16 @@ if [ -f ~/.dotfiles_settings ]; then
 fi
 
 # Source local definitions
-if [ -f ~/.bashrc.local ]; then
-  . ~/.bashrc.local
-fi
+for profile in "$DOTFILES_PROFILE local"; do
+  if [ -f $HOME/.bashrc.$profile ]; then
+    . $HOME/.bashrc.$profile
+  fi
+done
 
 # If not running interactively, don't do anything else
 [[ $- != *i* ]] && return
 
-# Source profile
+# Source bash_profile
 if [ -f $HOME/.bash_profile ]; then
   . $HOME/.bash_profile
 fi
