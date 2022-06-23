@@ -27,11 +27,12 @@ MY_WHITE="\[\033[1;37m\]"
 export PROMPT_DIRTRIM=2
 
 # elipsize long hostnames
+expot MY_HOSTNAME=${MY_HOSTNAME:-$HOSTNAME}
 trimhost() {
-  if [ "${#HOSTNAME}" -ge "10" ]; then
-    echo ${HOSTNAME:0:7}...
+  if [ "${#MY_HOSTNAME}" -ge "10" ]; then
+    echo ${MY_HOSTNAME:0:7}...
   else
-    echo ${HOSTNAME}
+    echo ${MY_HOSTNAME}
   fi
 }
 
@@ -105,11 +106,11 @@ set_prompt() {
   fi
 
   # Prompt
-  PS1="${USERSTRING}@${HOSTNAME} ${MY_EXIT_STATUS}${MY_VENV}${MY_CONDA_ENV}${MY_CWD}${MYGITPROMPT}\n${PS1_MARK}${MY_COLORRESET} "
+  PS1="${USERSTRING}@${MY_HOSTNAME} ${MY_EXIT_STATUS}${MY_VENV}${MY_CONDA_ENV}${MY_CWD}${MYGITPROMPT}\n${PS1_MARK}${MY_COLORRESET} "
   PS2="${PS2_MARK}${MY_COLORRESET} "
 
   # Window title
-  echo -ne "\033]0;${HOSTNAME%%.*}"; echo -ne "\007"
+  echo -ne "\033]0;${MY_HOSTNAME%%.*}"; echo -ne "\007"
 
   # append history immediately
   history -a
