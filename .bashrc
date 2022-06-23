@@ -9,6 +9,7 @@ fi
 if [ -f "$HOME/.dotfiles_settings" ]; then
   . $HOME/.dotfiles_settings
 fi
+export DOTFILES_PROFILE=${DOTFILES_PROFILE:-default}
 
 # Source local definitions
 for profile in $DOTFILES_PROFILE local; do

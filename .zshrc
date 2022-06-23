@@ -2,8 +2,10 @@ export ZSH="$HOME/.oh-my-zsh"
 export ZSH_CUSTOM=$HOME/.shell
 
 # dotfiles settings
-[ -f "$HOME/.dotfiles_settings" ] && source "$HOME/.dotfiles_settings"
-true
+if [ -f "$HOME/.dotfiles_settings" ]; then
+  source "$HOME/.dotfiles_settings"
+fi
+export DOTFILES_PROFILE=${DOTFILES_PROFILE:-default}
 
 # Theme
 ZSH_THEME="kb9zzw"
@@ -21,14 +23,10 @@ compinit
 fpath=($ZSH_CUSTOM/functions $fpath)
 autoload -U $ZSH_CUSTOM/functions/*(:t)
 
-# Disable Anaconda init
-INIT_CONDA=false
-
 # Plugins
 plugins=(
   git
   virtualenv
-  conda
   fzf
   asdf
 )
@@ -50,6 +48,7 @@ for profile in $DOTFILES_PROFILE local; do
   fi
 done
 
+# Starship
 if command -v starship >& /dev/null; then
   eval "$(starship init zsh)"
 fi

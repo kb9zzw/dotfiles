@@ -9,14 +9,10 @@ function! SourceIfExists(file)
 endfunction
 
 " profile-specific config
-if $DOTFILES_PROFILE != ''
-  let g:profile = $DOTFILES_PROFILE
-else
-  let g:profile = 'default'
-endif
+let g:profile = $DOTFILES_PROFILE
 
 " load profile-specific config
-call SourceIfExists('~/.vimrc.'.g:profile)
+call SourceIfExists('~/.vim/settings/'.g:profile.'.vim')
 
 " load local config, if exists
-call SourceIfExists('~/.vimrc.local')
+call SourceIfExists('~/.vim/settings/local.vim')
