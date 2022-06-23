@@ -44,7 +44,7 @@ while read -r file; do
 done < <(find ${ZSH_INCLUDES} -type f)
 
 # Include local definitions, if available
-for profile in "$DOTFILES_PROFILE local"; do
+for profile in $DOTFILES_PROFILE local; do
   if [ -f "$HOME/.zshrc.$profile" ]; then
     source "$HOME/.zshrc.$profile"
   fi

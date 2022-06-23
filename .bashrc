@@ -6,13 +6,13 @@ if [ -f /etc/bashrc ]; then
 fi
 
 # Source dotfiles settings
-if [ -f ~/.dotfiles_settings ]; then
-  . ~/.dotfiles_settings
+if [ -f "$HOME/.dotfiles_settings" ]; then
+  . $HOME/.dotfiles_settings
 fi
 
 # Source local definitions
-for profile in "$DOTFILES_PROFILE local"; do
-  if [ -f $HOME/.bashrc.$profile ]; then
+for profile in $DOTFILES_PROFILE local; do
+  if [ -f "$HOME/.bashrc.$profile" ]; then
     . $HOME/.bashrc.$profile
   fi
 done
