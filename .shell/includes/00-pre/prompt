@@ -27,7 +27,7 @@ MY_WHITE="\[\033[1;37m\]"
 export PROMPT_DIRTRIM=2
 
 # elipsize long hostnames
-expot MY_HOSTNAME=${MY_HOSTNAME:-$HOSTNAME}
+export MY_HOSTNAME=${MY_HOSTNAME:-$HOSTNAME}
 trimhost() {
   if [ "${#MY_HOSTNAME}" -ge "10" ]; then
     echo ${MY_HOSTNAME:0:7}...
