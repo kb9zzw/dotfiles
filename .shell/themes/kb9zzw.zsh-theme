@@ -13,9 +13,8 @@ fi
 local current_dir='%{$terminfo[bold]$fg[blue]%}%(4~|%-1~/.../%2~|%3~) %{$reset_color%}'
 local git_branch='%{$terminfo[bold]$fg[magenta]%}$(git_prompt_info)%{$reset_color%}'
 local venv_prompt='$(virtualenv_prompt_info)'
-local conda_prompt='$(conda_prompt_info)'
 
-PROMPT="${user_host}${venv_prompt}${conda_prompt}${current_dir}${git_branch}
+PROMPT="${user_host}${venv_prompt}${current_dir}${git_branch}
 %B${primary_symbol}%b "
 RPROMPT="%B${return_code}%b"
 
