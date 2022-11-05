@@ -39,3 +39,19 @@ alias df="df -x'squashfs'"
 alias c="cd"
 alias ..='cd ..'
 alias cd..='cd ..'
+
+# package managers
+if command -v apt &> /dev/null
+then
+  alias i="sudo apt install "
+fi
+
+if command -v dnf &> /dev/null
+then
+  alias i="sudo dnf install "
+fi
+
+if command -v yum &> /dev/null
+then
+  alias i="sudo yum install "
+fi
