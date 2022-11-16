@@ -36,6 +36,7 @@ Plugin 'dense-analysis/ale'
 Plugin 'hashivim/vim-terraform'
 Plugin 'editorconfig/EditorConfig'
 Plugin 'zigford/vim-powershell.git'
+Plugin 'ekalinin/dockerfile.vim'
 
 call vundle#end()
 
@@ -163,3 +164,15 @@ hi IncSearch cterm=NONE ctermfg=0 ctermbg=7 gui=NONE guifg=black guibg=#c0c0c0
 " neovim redefines Y as yy... which while more correct, conflicts with 30 years 
 " of muscle memory.  Make it old-school.
 nnoremap Y Y
+
+" Dockerfile
+autocmd BufRead,BufNewFile [Dd]ockerfile set ft=Dockerfile
+autocmd BufRead,BufNewFile [Dd]ockerfile* set ft=Dockerfile
+autocmd BufRead,BufNewFile *.[Dd]ockerfile set ft=Dockerfile
+autocmd BufRead,BufNewFile *.dock set ft=Dockerfile
+autocmd BufRead,BufNewFile [Dd]ockerfile.vim set ft=vim
+
+" Containerfile
+autocmd BufRead,BufNewFile [Cc]ontainerfile set ft=Dockerfile
+autocmd BufRead,BufNewFile [Cc]ontainerfile* set ft=Dockerfile
+autocmd BufRead,BufNewFile *.[Cc]ontainerfile set ft=Dockerfile
