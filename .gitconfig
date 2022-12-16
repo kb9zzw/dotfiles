@@ -8,6 +8,8 @@
   rebase = false
 [merge]
   tool = vimdiff
+[init]
+  defaultBranch = main
 [alias]
   ###
   a = add --all
