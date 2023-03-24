@@ -1,0 +1,6 @@
+#!/bin/sh
+
+# update & upgrade
+#
+sudo apt -y update
+sudo apt -y upgrade
