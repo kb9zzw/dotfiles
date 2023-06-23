@@ -1,6 +1,9 @@
 " disable incessant beeping
 set belloff=all
 
+" disable mouse reporting
+set mouse=
+
 " Vundles
 let g:run_bundle_install = 0
 
@@ -105,6 +108,7 @@ let g:synstastic_sh_shellcheck_args='-e SC1090'
 
 " vim_markdown disable code folding on markdown
 let g:vim_markdown_folding_disabled = 1
+set nofoldenable
 
 " nerdcommenter left-justify comments
 let g:NERDDefaultAlign = 'left'
