@@ -52,3 +52,8 @@ done
 if command -v starship >& /dev/null; then
   eval "$(starship init zsh)"
 fi
+
+# rtx
+if command -v rtx >& /dev/null; then
+  eval "$(rtx activate zsh)"
+fi
