@@ -14,4 +14,9 @@ alias dexec="docker exec"
 alias dvol="docker volume"
 
 # container structure test alias
-alias cst="container-structure-test"
+if [[ $OSTYPE == darwin* ]]; then
+  # help cst find docker via colima
+  alias cst="DOCKER_HOST=unix://$HOME/.colima/docker.sock container-structure-test"
+else
+  alias cst="container-structure-test"
+fi
