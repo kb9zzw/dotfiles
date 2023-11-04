@@ -56,3 +56,4 @@ command -v brew > /dev/null \
 command -v pacman > /dev/null \
   && alias i="sudo pacman -S --noconfirm" \
   && alias u="sudo pacman -Rs --noconfirm"
+

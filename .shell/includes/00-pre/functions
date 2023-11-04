@@ -53,3 +53,11 @@ version() {
 platform() {
   echo $(distro) $(version)
 }
+
+pw1() {
+  pwgen -cnsy1 -r \'\"\`\|\,\$ ${1:-26} ${2:-1}
+}
+
+pw2() {
+  pwgen -cns1 ${1:26} ${2:1}
+}

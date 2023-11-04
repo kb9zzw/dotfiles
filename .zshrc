@@ -23,14 +23,6 @@ compinit
 fpath=($ZSH_CUSTOM/functions $fpath)
 autoload -U $ZSH_CUSTOM/functions/*(:t)
 
-# Plugins
-plugins=(
-  git
-  virtualenv
-  fzf
-  asdf
-)
-
 # Load oh-my-zsh
 source $ZSH/oh-my-zsh.sh
 
@@ -48,12 +40,15 @@ for profile in $DOTFILES_PROFILE local; do
   fi
 done
 
-# Starship
-if command -v starship >& /dev/null; then
-  eval "$(starship init zsh)"
-fi
+# Plugins
+plugins=(
+  git
+  virtualenv
+  fzf
+  rtx
+)
 
-# rtx
-if command -v rtx >& /dev/null; then
-  eval "$(rtx activate zsh)"
+# Starship
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
 fi
