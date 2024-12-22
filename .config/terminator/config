@@ -1,32 +1,27 @@
 [global_config]
-  title_transmit_bg_color = "#003ac8"
   enabled_plugins = "LaunchpadCodeURLHandler,LaunchpadBugURLHandler,APTURLHandler,Logger,TerminalShot"
   suppress_multiple_term_dialog = True
 [keybindings]
 [profiles]
   [[default]]
-    background_darkness = 0.9
+    background_darkness = 0.8
     background_type = transparent
-    cursor_color = "#aaaaaa"
     font = SpaceMono Nerd Font Mono 12
     scrollbar_position = hidden
     scrollback_lines = 10000
     use_system_font = False
   [[BigDark]]
-    cursor_color = "#aaaaaa"
     font = SpaceMono Nerd Font Mono 24
     scrollbar_position = hidden
     scrollback_lines = 10000
     use_system_font = False
   [[BigLight]]
     background_color = "#ffffff"
-    cursor_color = "#aaaaaa"
     font = SpaceMono Nerd Font Mono 24
     foreground_color = "#000000"
     scrollback_lines = 10000
     use_system_font = False
   [[NonTransparent]]
-    cursor_color = "#aaaaaa"
     font = SpaceMono Nerd Font Mono 12
     scrollbar_position = hidden
     scrollback_lines = 10000
