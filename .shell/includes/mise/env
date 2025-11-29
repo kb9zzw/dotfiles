@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# Load mise
+if [[ -e "$HOME/.local/bin/mise" ]]; then
+  eval "$(~/.local/bin/mise activate $SHELL)"
+fi

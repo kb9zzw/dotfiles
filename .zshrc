@@ -45,7 +45,7 @@ plugins=(
   git
   virtualenv
   fzf
-  rtx
+  mise
 )
 
 # Starship

@@ -13,16 +13,10 @@ FZF_SRC=https://github.com/junegunn/fzf.git
 OMZ_ENABLED=${OMZ_ENABLED:-1}
 OMZ_SRC=${OMZ_SRC:-https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh}
 
-# ASDF
-ASDF_ENABLED=${ASDF_ENABLED:-1}
-ASDF_SRC=${ASDF_SRC:-https://github.com/asdf-vm/asdf.git}
-ASDF_BRANCH=${ASDF_BRANCH:-master}
-ASDF_PLUGINS=${ASDF_PLUGINS:-python terraform java nodejs kubectl helm cf oc}
-
 banner() {
 cat <<"EOF"
 
-   __| | ___ | |_ / _(_) | ___  ___ 
+   __| | ___ | |_ / _(_) | ___  ___
   / _` |/ _ \| __| |_| | |/ _ \/ __|
  | (_| | (_) | |_|  _| | |  __/\__ \
   \__,_|\___/ \__|_| |_|_|\___||___/
@@ -93,20 +87,6 @@ init_omz() {
   fi
 }
 
-# initialize asdf
-init_asdf() {
-  if [ $ASDF_ENABLED -eq 0 ]; then return 0; fi
-  if [ ! -d "$HOME/.asdf" ]; then
-    git clone $ASDF_SRC $HOME/.asdf --branch $ASDF_BRANCH
-  fi
-
-  # install plugins
-  source $HOME/.asdf/asdf.sh
-  for plugin in $ASDF_PLUGINS; do
-    asdf plugin add $plugin
-  done
-}
-
 # initialze vim
 init_vim() {
   if command -v vim &> /dev/null && \
@@ -119,7 +99,7 @@ init_vim() {
 init_vscode() {
   if command -v code &> /dev/null && \
     ! [ -d "$HOME/.vscode/extensions" ]; then
-    $HOME/.local/bin/vscode_extensions 
+    $HOME/.local/bin/vscode_extensions
   fi
 }
 
@@ -128,7 +108,7 @@ main() {
     source $DOTFILES_CFG
   elif [ -e "dotfiles.$PROFILE.cfg" ]; then
     source dotfiles.$PROFILE.cfg
-  else 
+  else
     true
   fi
 
@@ -138,7 +118,6 @@ main() {
   init_fzf
   init_omz
   init_vim
-  init_asdf
   init_vscode
   banner
   echo "Installed!"
