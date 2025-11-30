@@ -5,14 +5,6 @@ DOTFILES_PROFILE=${DOTFILES_PROFILE:-default}
 DOTFILES_SRC=${DOTFILES_SRC:-https://gitlab.com/kb9zzw/dotfiles.git}
 DOTFILES_BRANCH=${DOTFILES_BRANCH:-main}
 
-# Fuzzy Find
-FZF_ENABLED=${FZF_ENABLED:-1}
-FZF_SRC=https://github.com/junegunn/fzf.git
-
-# Oh My ZSH
-OMZ_ENABLED=${OMZ_ENABLED:-1}
-OMZ_SRC=${OMZ_SRC:-https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh}
-
 banner() {
 cat <<"EOF"
 
@@ -67,26 +59,6 @@ EOF
   echo "export DOTFILES_PROFILE=$DOTFILES_PROFILE" > $HOME/.dotfiles_settings
 }
 
-# initialize fuzzy find
-init_fzf() {
-  if [ $FZF_ENABLED -eq 0 ]; then return 0; fi
-  if [ ! -d "$HOME/.fzf" ]; then
-    git clone --depth 1 "$FZF_SRC" $HOME/.fzf
-    $HOME/.fzf/install --all --no-update-rc
-  fi
-}
-
-# initialize oh my zsh
-init_omz() {
-  if [ $OMZ_ENABLED -eq 0 ]; then return 0; fi
-  if [ ! -d "$HOME/.oh-my-zsh" ]; then
-    export KEEP_ZSHRC="yes"
-    export RUNZSH="no"
-    export CHSH="no"
-    sh -c "$(curl -fsSL $OMZ_SRC)"
-  fi
-}
-
 # initialze vim
 init_vim() {
   if command -v vim &> /dev/null && \
@@ -115,8 +87,6 @@ main() {
   install
   source $HOME/.dotfiles_settings
 
-  init_fzf
-  init_omz
   init_vim
   init_vscode
   banner

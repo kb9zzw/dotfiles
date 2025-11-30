@@ -24,7 +24,16 @@ fpath=($ZSH_CUSTOM/functions $fpath)
 autoload -U $ZSH_CUSTOM/functions/*(:t)
 
 # Load oh-my-zsh
-source $ZSH/oh-my-zsh.sh
+if [ -f "$ZSH/oh-my-zsh.sh" ]; then
+  source $ZSH/oh-my-zsh.sh
+
+  plugins=(
+    git
+    virtualenv
+    fzf
+    mise
+  )
+fi
 
 # ZSH includes
 ZSH_INCLUDES=$ZSH_CUSTOM/includes
@@ -39,14 +48,6 @@ for profile in $DOTFILES_PROFILE local; do
     source "$HOME/.zshrc.$profile"
   fi
 done
-
-# Plugins
-plugins=(
-  git
-  virtualenv
-  fzf
-  mise
-)
 
 # Starship
 if (( $+commands[starship] )); then
