@@ -1,0 +1,93 @@
+[com/gexperts/Tilix]
+tab-position='top'
+terminal-title-style='none'
+use-tabs=false
+
+[com/gexperts/Tilix/profiles]
+list=['2b7c4080-0ddd-46c5-8f23-563fd3ba789d', '0e4ade4d-e929-45e5-a824-5c8a72d16d4f', '6fca6f12-8882-4365-9004-ec9638f3b2e3', 'bc4f2764-f43c-43bf-ad9b-1f788747b1e8']
+
+[com/gexperts/Tilix/profiles/0e4ade4d-e929-45e5-a824-5c8a72d16d4f]
+background-transparency-percent=0
+font='SpaceMono Nerd Font Mono 20'
+scrollback-lines=16896
+use-system-font=false
+visible-name='Big Dark'
+
+[com/gexperts/Tilix/profiles/2b7c4080-0ddd-46c5-8f23-563fd3ba789d]
+background-transparency-percent=3
+font='SpaceMono Nerd Font 12'
+scrollback-lines=16896
+use-system-font=false
+visible-name='Default'
+
+[com/gexperts/Tilix/profiles/6fca6f12-8882-4365-9004-ec9638f3b2e3]
+background-color='#FDF6E3'
+badge-color-set=false
+bold-color-set=false
+cursor-colors-set=false
+font='SpaceMono Nerd Font 20'
+foreground-color='#657B83'
+highlight-colors-set=false
+palette=['#073642', '#DC322F', '#859900', '#B58900', '#268BD2', '#D33682', '#2AA198', '#EEE8D5', '#002B36', '#CB4B16', '#586E75', '#657B83', '#839496', '#6C71C4', '#93A1A1', '#FDF6E3']
+scrollback-lines=16896
+use-system-font=false
+use-theme-colors=false
+visible-name='Big Light'
+
+[com/gexperts/Tilix/profiles/bc4f2764-f43c-43bf-ad9b-1f788747b1e8]
+allow-bold=true
+automatic-switch=@as []
+background-color='#000000'
+background-transparency-percent=0
+backspace-binding='ascii-delete'
+badge-color='#ffffff'
+badge-color-set=false
+badge-font='Monospace 12'
+badge-position='northeast'
+badge-text=''
+badge-use-system-font=true
+bold-color='#ffffff'
+bold-color-set=false
+bold-is-bright=true
+cell-height-scale=1.0
+cell-width-scale=1.0
+cjk-utf8-ambiguous-width='narrow'
+cursor-background-color='#000000'
+cursor-blink-mode='system'
+cursor-colors-set=false
+cursor-foreground-color='#ffffff'
+cursor-shape='block'
+custom-command=''
+custom-hyperlinks=@as []
+default-size-columns=80
+default-size-rows=24
+delete-binding='delete-sequence'
+dim-transparency-percent=0
+draw-margin=80
+encoding='UTF-8'
+exit-action='close'
+font='SpaceMono Nerd Font 12'
+foreground-color='#00FF00'
+highlight-background-color='#000000'
+highlight-colors-set=false
+highlight-foreground-color='#ffffff'
+login-shell=false
+notify-silence-enabled=false
+notify-silence-threshold=0
+palette=['#2E2E34343636', '#CCCC00000000', '#4E4E9A9A0606', '#C4C4A0A00000', '#34346565A4A4', '#757550507B7B', '#060698209A9A', '#D3D3D7D7CFCF', '#555557575353', '#EFEF29292929', '#8A8AE2E23434', '#FCFCE9E94F4F', '#72729F9FCFCF', '#ADAD7F7FA8A8', '#3434E2E2E2E2', '#EEEEEEEEECEC']
+rewrap-on-resize=true
+scroll-on-keystroke=true
+scroll-on-output=false
+scrollback-lines=16896
+scrollback-unlimited=false
+select-by-word-chars='-,./?%&#:_'
+shortcut='disabled'
+show-scrollbar=true
+terminal-bell='sound'
+terminal-title='${id}: ${title}'
+text-blink-mode='always'
+triggers=@as []
+use-custom-command=false
+use-system-font=false
+use-theme-colors=true
+visible-name='Non-transparent'
