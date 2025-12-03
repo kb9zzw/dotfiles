@@ -1,0 +1,10 @@
+# prefer gsed if available
+
+if [ -f "/opt/homebrew/bin/gsed" ]; then
+  alias sed=/opt/homebrew/bin/gsed
+fi
+
+# Set brew to arm64 for Apple Silicon
+if [ "$(uname -m)" = "arm64" ]; then
+  alias brew="arch -arm64 brew"
+fi

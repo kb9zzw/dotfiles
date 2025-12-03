@@ -18,7 +18,7 @@ unsetopt BEEP
 
 # Autoload compinit
 autoload -U compinit
-compinit
+compinit -u
 
 fpath=($ZSH_CUSTOM/functions $fpath)
 autoload -U $ZSH_CUSTOM/functions/*(:t)
