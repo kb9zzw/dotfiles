@@ -7,4 +7,9 @@ if [[ $OSTYPE == darwin* ]]; then
   fi
 fi
 
+# prefer brew-installed findutils if available
+FINDUTILS_PATH=$(brew --prefix findutils 2> /dev/null)
+if [ -n "$FINDUTILS_PATH" ]; then
+  export PATH="${FINDUTILS_PATH}/libexec/gnubin:$PATH"
+fi
 
