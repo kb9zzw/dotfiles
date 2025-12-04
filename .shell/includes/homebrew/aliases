@@ -1,10 +1,19 @@
-# prefer gsed if available
-
-if [ -f "/opt/homebrew/bin/gsed" ]; then
-  alias sed=/opt/homebrew/bin/gsed
-fi
-
 # Set brew to arm64 for Apple Silicon
 if [ "$(uname -m)" = "arm64" ]; then
   alias brew="arch -arm64 brew"
 fi
+
+# set brew prefix
+if command -v brew >& /dev/null; then
+  BREW_PREFIX=$(brew --prefix)
+else
+  BREW_PREFIX=/opt/homebrew
+fi
+
+# prefer gnu tools
+for TOOL in sed awk xargs find updatedb locate; do
+  if [ -f "$BREW_PREFIX/bin/g$TOOL" ]; then
+    alias "$TOOL"="$BREW_PREFIX/bin/g$TOOL"
+  fi
+done
+

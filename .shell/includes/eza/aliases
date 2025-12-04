@@ -1,0 +1,7 @@
+#!/bin/bash
+
+if command -v eza >& /dev/null; then
+  alias ls="eza"
+  alias ll="eza -l"
+  alias la="eza -la"
+fi
