@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# use zoxide for cd
+if command -v z >& /dev/null; then
+  alias cd="z"
+fi
