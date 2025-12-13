@@ -1,0 +1,129 @@
+#!/bin/bash
+
+# Package manager rosetta stone
+# See https://wiki.archlinux.org/title/Pacman/Rosetta
+
+# Determine package manager
+PKG_MGR=$(basename $(command -v dnf) 2> /dev/null) ||
+PKG_MGR=$(basename $(command -v yum) 2> /dev/null) ||
+PKG_MGR=$(basename $(command -v apt) 2> /dev/null) ||
+PKG_MGR=$(basename $(command -v pacman) 2> /dev/null) ||
+PKG_MGR=$(basename $(command -v emerge) 2> /dev/null) ||
+PKG_MGR=""
+
+export PKG_MGR
+
+if [ "$(id -u)" = '0' ]; then
+  SUDO=""
+else
+  SUDO=$(command -v sudo) 2> /dev/null
+fi
+
+export SUDO
+
+# Search
+pkg-search-pacman() { pacman -Ss $@; }
+pkg-search-dnf() { dnf search $@; }
+pkg-search-apt() { apt search $@; }
+pkg-search-zypper() { zypper search $@; }
+
+# Add
+pkg-add-pacman() { $SUDO pacman -S $@; }
+pkg-add-dnf() { $SUDO dnf install  $@; }
+pkg-add-apt() { $SUDO apt install $@; }
+pkg-add-zypper() { $SUDO zypper install $@; }
+
+# Remove
+pkg-remove-pacman() { $SUDO pacman -Rs $@; }
+pkg-remove-dnf() { $SUDO dnf remove $@; }
+pkg-remove-apt() { $SUDO apt autoremove $@; }
+pkg-remove-zypper() { $SUDO zypper remove $@; }
+pkg-remove-emerge() { $SUDO emerge --depclean $@; }
+
+# Cache Update
+pkg-update-pacman() { $SUDO pacman -Sy; }
+pkg-update-dnf() { $SUDO dnf check-update; }
+pkg-update-apt() { $SUDO apt update; }
+pkg-update-zypper() { $SUDO zypper refresh; }
+pkg-update-emerge() { $SUDO emerge --sync; }
+
+# Upgrade
+pkg-upgrade-pacman() { $SUDO pacman -Syu; }
+pkg-upgrade-dnf() { $SUDO dnf upgrade; }
+pkg-upgrade-apt() { $SUDO apt upgrade; }
+pkg-upgrade-zypper() { $SUDO zypper update; }
+pkg-uprade-emerge() { $SUDO emerge -aUDN @world; }
+
+# Clean
+pkg-clean-pacman() { $SUDO pacman -Sc; }
+pkg-clean-dnf() { $SUDO dnf clean all; }
+pkg-clean-apt() { $SUDO apt clean; }
+pkg-clean-zypper() { $SUDO zypper clean; }
+pkg-clean-emerge() { $SUDO eclean distfiles; }
+
+# Local query
+pkg-query-pacman() { pacman -Qi $1; }
+pkg-query-dnf() { dnf info installed $1; }
+pkg-query-apt() { aptitude show $1; }
+pkg-query-zypper() { zypper --no-remote info $1; }
+pkg-query-emerge() { emerge -ps $1; }
+
+# Remote query
+pkg-remote-pacman() { pacman -Si $1; }
+pkg-remote-dnf() { dnf info $1; }
+pkg-remote-apt() { apt-cache show $1; }
+pkg-remote-zypper() { zypper info $1; }
+pkg-remote-emerge() { emerge -pv $1; }
+
+# Provides
+pkg-provides-pacman() { pacman -Ps $1; }
+pkg-provides-dnf() { dnf provides $1; }
+pkg-provides-apt() { apt-file search $1; }
+pkg-provides-zypper() { zypper search -f $1; }
+pkg-provides-emerge() { qfile $1; }
+
+# Package handler
+pkg() {
+  local cmd=$1; shift
+
+  case $cmd in
+    "search")
+      pkg-search-$PKG_MGR $@
+      ;;
+    "add" | "install")
+      pkg-add-$PKG_MGR $@
+      ;;
+    "remove" | "uninstall")
+      pkg-remove-$PKG_MGR $@
+      ;;
+    "update" | "refresh")
+      pkg-update-$PKG_MGR
+      ;;
+    "upgrade")
+      pkg-upgrade-$PKG_MGR
+      ;;
+    "clean")
+      pkg-clean-$PKG_MGR
+      ;;
+    "query" | "info")
+      pkg-query-$PKG_MGR $1
+      ;;
+    "remote" )
+      pkg-remote-$PKG_MGR $1
+      ;;
+    "provides" | "file")
+      pkg-provides-$PKG_MGR $1
+      ;;
+    *)
+     exit 1
+     ;;
+  esac
+}
+
+# some aliases
+alias p="pkg"
+alias u="pkg upgrade"
+alias uu="pkg update && pkg upgrade"
+alias i="pkg install"
+alias add="pkg install"
+alias remove="pkg remove"
