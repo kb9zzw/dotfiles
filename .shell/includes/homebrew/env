@@ -5,4 +5,7 @@ if [[ $OSTYPE == darwin* ]]; then
   if [ -d "/opt/homebrew" ]; then
     export PATH="/opt/homebrew/bin:$PATH"
   fi
+# check for linuxbrew
+elif [ -f "/home/linuxbrew/.linuxbrew/bin/brew" ]; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
