@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# use eza instead of ls if availabe
 if command -v eza >& /dev/null; then
   alias ls="eza"
   alias ll="eza -l"

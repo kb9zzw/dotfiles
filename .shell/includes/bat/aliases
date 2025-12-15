@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# use bat instead of cat if available
 if command -v bat >& /dev/null; then
-  alias cat="bat -p"
+  alias cat="bat -P"
 fi

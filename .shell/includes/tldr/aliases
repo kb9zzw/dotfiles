@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# Use tldr instead of man if available
+if command -v tldr >& /dev/null; then
+  alias man="tldr"
+fi
