@@ -18,7 +18,7 @@ unsetopt BEEP
 
 # Autoload compinit
 autoload -U compinit
-compinit
+compinit -u
 
 fpath=($ZSH_CUSTOM/functions $fpath)
 autoload -U $ZSH_CUSTOM/functions/*(:t)
@@ -32,11 +32,18 @@ if [ -f "$ZSH/oh-my-zsh.sh" ]; then
     virtualenv
     fzf
     mise
+    eza
+    zoxide
   )
 fi
 
 # ZSH includes
 ZSH_INCLUDES=$ZSH_CUSTOM/includes
+
+# mise
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
 
 while read -r file; do
   source "$file"
@@ -53,3 +60,4 @@ done
 if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi
+

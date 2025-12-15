@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# Load zoxide
+if command -v zoxide >& /dev/null; then
+  shell=$(basename $SHELL)
+  eval "$(zoxide init $shell)"
+fi
