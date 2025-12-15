@@ -67,14 +67,6 @@ init_vim() {
   fi
 }
 
-# initialize vscode
-init_vscode() {
-  if command -v code &> /dev/null && \
-    ! [ -d "$HOME/.vscode/extensions" ]; then
-    $HOME/.local/bin/vscode_extensions
-  fi
-}
-
 main() {
   if [ -e "$DOTFILES_CFG" ]; then
     source $DOTFILES_CFG
@@ -88,7 +80,6 @@ main() {
   source $HOME/.dotfiles_settings
 
   init_vim
-  init_vscode
   banner
   echo "Installed!"
 }
