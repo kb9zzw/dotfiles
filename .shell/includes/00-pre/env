@@ -5,10 +5,6 @@ then
   unsetopt correctall
 fi
 
-# Default editor, prefer nvim
-command -v nvim &> /dev/null && EDITOR="nvim" || EDITOR="vim"
-export EDITOR
-
 # Set pager
 export PAGER='less -rFX'
 

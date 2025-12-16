@@ -1,7 +1,10 @@
 #!/bin/bash
 
-# use eza instead of ls if availabe
+# use eza instead of ls if available
+# original ls aliased as Ls
 if command -v eza >& /dev/null; then
+  Ls=$(command -v ls)
+  alias Ls="$Ls"
   alias ls="eza"
   alias ll="eza -l"
   alias la="eza -la"

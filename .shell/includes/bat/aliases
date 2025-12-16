@@ -1,6 +1,9 @@
 #!/bin/bash
 
 # use bat instead of cat if available
+# original cat aliased as Cat
 if command -v bat >& /dev/null; then
+  Cat=$(command -v cat)
+  alias Cat="$Cat"
   alias cat="bat -P"
 fi
