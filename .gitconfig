@@ -85,5 +85,11 @@
   ###
   dev = !git checkout dev && git pull origin dev
   master = !git checkout master && git pull origin master
+[user]
+  name = 'kb9zzw'
+  email = 'kb9zzw@lunabotic.com'
 [include]
   path = ~/.gitconfig.local
+[includeIf "gitdir:$HOME/workspace"]
+  path = "$HOME/workspace/.gitconfig"
+

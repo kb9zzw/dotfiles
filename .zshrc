@@ -11,7 +11,7 @@ export DOTFILES_PROFILE=${DOTFILES_PROFILE:-default}
 ZSH_THEME="kb9zzw"
 
 # Workspaces
-export WORKSPACE=$HOME/workspace
+export WORKSPACE=$HOME/work
 
 # No beeps
 unsetopt BEEP

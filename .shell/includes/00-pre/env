@@ -22,9 +22,9 @@ export LS_COLORS
 # CDPATH
 export CDPATH=.
 
-# Add workspace to cdpath
-if [ -e "${HOME}/workspace" ]; then
-  export CDPATH="${CDPATH}:${HOME}/workspace"
+# Add work to cdpath
+if [ -e "${HOME}/work" ]; then
+  export CDPATH="${CDPATH}:${HOME}/work"
 fi
 
 # prefer GNU sed on Mac

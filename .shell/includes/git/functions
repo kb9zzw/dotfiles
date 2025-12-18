@@ -15,3 +15,15 @@ git-fix-author() {
   fi
   git commit-tree "$@"'
 }
+
+# Configure user/email for workspace ($HOME/workspace/.gitconfig)
+work-git() {
+  echo -n "user.name: "
+  read NAME
+  echo -n "user.email: "
+  read EMAIL
+  mkdir -p $HOME/work
+  git config set --file $HOME/work/.gitconfig user.name $NAME
+  git config set --file $HOME/work/.gitconfig user.email $EMAIL
+}
+
