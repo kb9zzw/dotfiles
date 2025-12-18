@@ -4,7 +4,12 @@
 # original ls aliased as Ls
 if command -v eza >& /dev/null; then
   alias Ls="\ls" # og ls
-  alias ls="eza"
+  alias ls="eza --git"
   alias ll="eza -l --git"
   alias la="eza -la --git"
+  alias lT="eza -lT --git"
+  alias laT="eza -laT --git"
+  alias lu="eza -l -s accesed -r --git"
+  alias lm="eza -l -s modified -r --git"
+  alias lc="eza -l -s created -r --git"
 fi

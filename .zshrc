@@ -31,12 +31,6 @@ for profile in $DOTFILES_PROFILE local; do
   fi
 done
 
-# source shell includes
-ZSH_INCLUDES=$ZSH_CUSTOM/includes
-while read -r file; do
-  source "$file"
-done < <(find ${ZSH_INCLUDES} -type f)
-
 # mise
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
@@ -54,6 +48,12 @@ if [ -f "$ZSH/oh-my-zsh.sh" ]; then
   )
   source $ZSH/oh-my-zsh.sh
 fi
+
+# source shell includes
+ZSH_INCLUDES=$ZSH_CUSTOM/includes
+while read -r file; do
+  source "$file"
+done < <(find ${ZSH_INCLUDES} -type f)
 
 # Starship
 if (( $+commands[starship] )); then
