@@ -44,9 +44,10 @@ if [ -f "$ZSH/oh-my-zsh.sh" ]; then
     virtualenv
     fzf
     mise
-    zoxide
   )
   source $ZSH/oh-my-zsh.sh
+
+  ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 fi
 
 # source shell includes
