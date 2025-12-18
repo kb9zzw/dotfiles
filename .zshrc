@@ -20,34 +20,9 @@ unsetopt BEEP
 autoload -U compinit
 compinit -u
 
+# function path
 fpath=($ZSH_CUSTOM/functions $fpath)
 autoload -U $ZSH_CUSTOM/functions/*(:t)
-
-# Load oh-my-zsh
-if [ -f "$ZSH/oh-my-zsh.sh" ]; then
-  source $ZSH/oh-my-zsh.sh
-
-  plugins=(
-    git
-    virtualenv
-    fzf
-    mise
-    eza
-    zoxide
-  )
-fi
-
-# ZSH includes
-ZSH_INCLUDES=$ZSH_CUSTOM/includes
-
-# mise
-if (( $+commands[mise] )); then
-  eval "$(mise activate zsh)"
-fi
-
-while read -r file; do
-  source "$file"
-done < <(find ${ZSH_INCLUDES} -type f)
 
 # Include local definitions, if available
 for profile in $DOTFILES_PROFILE local; do
@@ -55,6 +30,30 @@ for profile in $DOTFILES_PROFILE local; do
     source "$HOME/.zshrc.$profile"
   fi
 done
+
+# source shell includes
+ZSH_INCLUDES=$ZSH_CUSTOM/includes
+while read -r file; do
+  source "$file"
+done < <(find ${ZSH_INCLUDES} -type f)
+
+# mise
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
+
+# Load oh-my-zsh
+if [ -f "$ZSH/oh-my-zsh.sh" ]; then
+  plugins=(
+    git
+    zsh-autosuggestions
+    virtualenv
+    fzf
+    mise
+    zoxide
+  )
+  source $ZSH/oh-my-zsh.sh
+fi
 
 # Starship
 if (( $+commands[starship] )); then

@@ -3,8 +3,7 @@
 # use eza instead of ls if available
 # original ls aliased as Ls
 if command -v eza >& /dev/null; then
-  Ls=$(command -v ls)
-  alias Ls="$Ls"
+  alias Ls="\ls" # og ls
   alias ls="eza"
   alias ll="eza -l --git"
   alias la="eza -la --git"
