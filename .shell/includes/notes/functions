@@ -11,7 +11,7 @@ init_notes() {
 }
 
 # New note
-nn() {
+new-note() {
   if [ -n "$1" ]; then
     $EDITOR ~/notes/docs/topics/$1.md
   else
@@ -20,7 +20,7 @@ nn() {
 }
 
 # Edit note
-en() {
+edit-note() {
   if [ -n "$1" ]; then
     $EDITOR ~/notes/docs/topics/$1.md
   else
@@ -29,7 +29,7 @@ en() {
 }
 
 # Web note
-wn() {
+web-notes() {
   if [ -n "$1" ]; then
     port=$1
   else
