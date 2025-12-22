@@ -1,5 +1,18 @@
 #!/bin/env bash
 
+# preferred shell
+case $- in
+  *i*)
+    # Interactive session,  Try switching to zsh
+    if [ -z "$ZSH" ]; then #we're already zsh
+      zsh=$(command -v zsh)
+      if [ -x "$zsh" ]; then
+        export $SHELL="$zsh"
+        exec "$zsh -l"
+      fi
+    fi
+esac
+
 # Include bash config
 BASH_INCLUDES=~/.shell/includes
 while read -r file; do
