@@ -11,13 +11,16 @@ case $- in
         export SHELL="$zsh"
         exec "$zsh -l"
       fi
+    fi
+
     # else try bash
-    elif [ -z "$BASH" ]; then #we're already bash
+    if [ -z "$BASH" ]; then #we're already bash
       bash=$(command -v bash)
       if [ -x "$bash" ]; then
         export SHELL="$bash"
         exec "$bash -l"
       fi
     fi
+    ;;
 esac
 
