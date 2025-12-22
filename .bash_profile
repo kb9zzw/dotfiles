@@ -7,7 +7,7 @@ case $- in
     if [ -z "$ZSH" ]; then #we're already zsh
       zsh=$(command -v zsh)
       if [ -x "$zsh" ]; then
-        export $SHELL="$zsh"
+        export SHELL="$zsh"
         exec "$zsh -l"
       fi
     fi

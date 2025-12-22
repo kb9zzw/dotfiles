@@ -8,14 +8,14 @@ case $- in
     if [ -z "$ZSH" ]; then #we're already zsh
       zsh=$(command -v zsh)
       if [ -x "$zsh" ]; then
-        export $SHELL="$zsh"
+        export SHELL="$zsh"
         exec "$zsh -l"
       fi
     # else try bash
     elif [ -z "$BASH" ]; then #we're already bash
       bash=$(command -v bash)
       if [ -x "$bash" ]; then
-        export $SHELL="$bash"
+        export SHELL="$bash"
         exec "$bash -l"
       fi
     fi
