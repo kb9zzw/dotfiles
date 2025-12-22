@@ -4,16 +4,12 @@
 # see also sh(1), environ(7).
 #
 
-case $- in
-  *i*)
-    # Interactive session,  Try switching to zsh
-    if [ -z "$ZSH_VERSION" ]; then # check if already zsh
-      my_shell=$(command -v zsh)
-      if [ -x "$my_shell" ]; then
-        SHELL="$my_shell"
-        export SHELL
-        exec "$my_shell" -l
-      fi
-    fi
-esac
+# set PATH
+PATH=$HOME/.local/bin:$HOME/bin:/usr/local/bin:$PATH
+export PATH
 
+# when bourne shell, set ENV to a file invoked each time sh is started for interactive use
+if [ "$SHELL" -eq '/bin/sh' ]; then
+  ENV=$HOME/.shrc
+  export ENV
+fi

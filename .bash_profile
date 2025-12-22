@@ -3,13 +3,12 @@
 # preferred shell
 case $- in
   *i*)
-    # Interactive session,  Try switching to zsh
-    if [ -z "$ZSH" ]; then #we're already zsh
-      zsh=$(command -v zsh)
-      if [ -x "$zsh" ]; then
-        export SHELL="$zsh"
-        exec "$zsh -l"
-      fi
+    # Interactive session
+    # Try switching to zsh
+    zsh=$(command -v zsh)
+    if [ -z "$ZSH_VERSION" ] && [ -x "$zsh" ]; then
+        export SHELL=$zsh
+        exec $zsh -l
     fi
 esac
 

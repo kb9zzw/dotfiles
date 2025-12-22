@@ -1,0 +1,26 @@
+#
+# .shrc - bourne shell startup file
+#
+# This file will be used if the shell is invoked for interactive use and
+# the environment variable ENV is set to this file.
+#
+# see also sh(1), environ(7).
+#
+
+# set preferred shell
+
+# try zsh first
+zsh=$(command -v zsh)
+if [ -z "$ZSH_VERSION" ] && [ -x "$zsh" ]; then
+  SHELL=$zsh
+  export SHELL
+  exec $zsh -l
+fi
+
+# try bash second
+bash=$(command -v bash)
+if [ -z "$BASH" ] && [ -x "$bash" ]; then
+  SHELL=$bash
+  export SHELL
+  exec $bash -l
+fi
