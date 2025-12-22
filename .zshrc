@@ -20,8 +20,8 @@ autoload -U compinit
 compinit -u
 
 # function path
-fpath=($ZSH_CUSTOM/functions $fpath)
-autoload -U $ZSH_CUSTOM/functions/*(:t)
+fpath=($HOME/.shell/functions $fpath)
+autoload -U $HOME/.shell/functions/*(:t)
 
 # Include local definitions, if available
 for profile in $DOTFILES_PROFILE local; do
@@ -50,7 +50,7 @@ if [ -f "$ZSH/oh-my-zsh.sh" ]; then
 fi
 
 # source shell includes
-ZSH_INCLUDES=$ZSH_CUSTOM/includes
+ZSH_INCLUDES=$HOME/.shell/includes
 while read -r file; do
   source "$file"
 done < <(find ${ZSH_INCLUDES} -type f)
