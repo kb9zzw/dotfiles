@@ -1,9 +1,10 @@
 #!/bin/bash
 
 dotfiles() {
+  git=$(command -v git)
   if [[ $1 == update ]]; then
-    /usr/bin/git --git-dir=$HOME/.dotfiles --work-tree=$HOME pull origin
+    $git --git-dir=$HOME/.dotfiles --work-tree=$HOME pull origin
   else
-    /usr/bin/git --git-dir=$HOME/.dotfiles --work-tree=$HOME $@
+    $git --git-dir=$HOME/.dotfiles --work-tree=$HOME $@
   fi
 }
