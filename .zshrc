@@ -1,5 +1,4 @@
 export ZSH="$HOME/.oh-my-zsh"
-export ZSH_CUSTOM=$HOME/.shell
 
 # dotfiles settings
 if [ -f "$HOME/.dotfiles_settings" ]; then
