@@ -1,10 +1,1 @@
-[Appearance]
-BorderWhenActive=true
-ColorScheme=Linux
-Font=SpaceMono Nerd Font,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-
-[General]
-DimWhenInactive=true
-InvertSelectionColors=true
-Name=Non-transparent
-Parent=FALLBACK/
+/home/kb9zzw/.local/share/konsole/Non-transparent.profile
