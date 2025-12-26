@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# load nix config if it exists
+
+if [ -e "~/.nix-profile/etc/profile.d/nix.sh" ]; then
+  . ~/.nix-profile/etc/profile.d/nix.sh
+fi
