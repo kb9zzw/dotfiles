@@ -1,0 +1,3 @@
+if [ "$(basename $SHELL)" = "zsh" ]; then
+  alias nix-shell="nix-shell --run zsh"
+fi

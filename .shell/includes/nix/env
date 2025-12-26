@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # load nix config if it exists
-
-if [ -e "~/.nix-profile/etc/profile.d/nix.sh" ]; then
-  . ~/.nix-profile/etc/profile.d/nix.sh
+#
+if [ -f "$HOME/.nix-profile/etc/profile.d/nix.sh" ]; then
+  echo "loading single-user nix profile"
+  . $HOME/.nix-profile/etc/profile.d/nix.sh
 fi
