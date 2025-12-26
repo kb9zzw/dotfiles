@@ -3,6 +3,5 @@
 # load nix config if it exists
 #
 if [ -f "$HOME/.nix-profile/etc/profile.d/nix.sh" ]; then
-  echo "loading single-user nix profile"
   . $HOME/.nix-profile/etc/profile.d/nix.sh
 fi

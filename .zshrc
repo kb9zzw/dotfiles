@@ -6,6 +6,12 @@ if [ -f "$HOME/.dotfiles_settings" ]; then
 fi
 export DOTFILES_PROFILE=${DOTFILES_PROFILE:-default}
 
+export LC_CTYPE=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+if [ -e "/usr/lib/locale/locale-archive" ]; then
+  export LOCALE_ARCHIVE=/usr/lib/locale/locale-archive
+fi
+
 # Theme
 ZSH_THEME="kb9zzw"
 
@@ -60,3 +66,5 @@ if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi
 
+
+if [ -e /home/kb9zzw/.nix-profile/etc/profile.d/nix.sh ]; then . /home/kb9zzw/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
