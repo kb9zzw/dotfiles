@@ -1,4 +1,4 @@
-continuation_prompt = "[◦](bright-white) "
+continuation_prompt = "[ ](bright-white) "
 right_format = """$status"""
 
 [aws]
@@ -8,32 +8,45 @@ disabled = true
 disabled = true
 
 [directory]
-style = "bold blue"
+style = "bold cyan"
 read_only = ""
-home_symbol = "󰜥"
+home_symbol = "󰜥 "
 truncation_symbol = "/"
 
 [username]
 show_always = true
-style_user = "bold green"
+style_user = "italic bright-green"
 style_root = "bold red"
 format = "[$user]($style)"
 
 [hostname]
 ssh_only = false
-format = "[$hostname](bold green) "
-style = "bold dimmed green"
+format = "[](bright-yellow)[$hostname](italic bold green) "
 trim_at = "."
 
 [character]
-success_symbol = "[‣](bold green)"
-error_symbol = "[‣](bold red)"
+success_symbol = "[](bold green)"
+error_symbol = "[](bold red)"
 
 [python]
 symbol = "󰌠 "
+style = 'bright-yellow'
 
 [git_status]
-style = "bold blue"
+style = "bright-purple"
+format = '([$all_status$ahead_behind]($style) )'
+
+[git_state]
+style = "bright-purple"
+
+[git_commit]
+style = "bright-purple"
+
+[git_branch]
+style = "bright-purple"
+symbol = " "
+truncation_length = 10
+truncation_symbol = ""
 
 [shell]
 disabled = false
@@ -42,7 +55,11 @@ powershell_indicator = ''
 zsh_indicator = '󰰸'
 bash_indicator = '󰯮'
 nu_indicator = '󰰓'
-style = 'green bold'
+style = 'white'
+
+[nix_shell]
+symbol = '󱄅 '
+style = 'bright-cyan'
 
 [status]
 disabled = false
