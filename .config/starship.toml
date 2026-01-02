@@ -10,7 +10,8 @@ disabled = true
 [directory]
 style = "bold blue"
 read_only = ""
-truncation_symbol = ".../"
+home_symbol = "󰜥"
+truncation_symbol = "/"
 
 [username]
 show_always = true
@@ -29,8 +30,21 @@ success_symbol = "[‣](bold green)"
 error_symbol = "[‣](bold red)"
 
 [python]
-symbol = " "
+symbol = "󰌠 "
+
+[git_status]
+style = "bold blue"
+
+[shell]
+disabled = false
+fish_indicator = '󰈺'
+powershell_indicator = ''
+zsh_indicator = '󰰸'
+bash_indicator = '󰯮'
+nu_indicator = '󰰓'
+style = 'green bold'
 
 [status]
 disabled = false
+symbol = "󱐋"
 format = "[$symbol $status]($style)"
