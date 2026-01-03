@@ -128,7 +128,7 @@ style = "bold fg:75"
 [container]
 symbol = "*"
 style = "fg:226"
-format = "[$symbol $name ]($style)"
+format = "[$symbol <$name> ]($style)"
 
 [git_status]
 style = "bold 207"
@@ -142,7 +142,7 @@ modified = '!'
 staged = '+'
 renamed = "r"
 deleted = "x"
-typechanged = ""
+typechanged = "t"
 format = '[$all_status$ahead_behind]($style) '
 
 [git_state]
@@ -170,7 +170,7 @@ style = 'fg:243'
 [nix_shell]
 symbol = 'nix'
 style = 'fg:14'
-format = "[$symbol $state $name ]($style)"
+format = "[$symbol $state <$name> ]($style)"
 
 [vagrant]
 symbol = "V "

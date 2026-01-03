@@ -132,6 +132,18 @@ format = "[$symbol $name ]($style)"
 
 [git_status]
 style = "bold 207"
+conficted = '󰉀'
+ahead = ""
+behind = ""
+diverged = ""
+up_to_date = ''
+untracked = ""
+stashed = '󱧘'
+modified = ''
+staged = ''
+renamed = ""
+deleted = "󰗨"
+typechanged = ""
 format = '[$all_status$ahead_behind]($style) '
 
 [git_state]

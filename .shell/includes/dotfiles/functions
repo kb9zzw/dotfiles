@@ -1,6 +1,6 @@
 #!/bin/bash
 
-dotfiles() {
+dot() {
   if [[ $1 == update ]]; then
     git --git-dir=$HOME/.dotfiles --work-tree=$HOME pull origin
   else
