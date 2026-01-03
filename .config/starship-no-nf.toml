@@ -154,7 +154,7 @@ style = "bold 207"
 
 [git_branch]
 style = "bold 207"
-symbol = "|- "
+symbol = "[on](fg:250) "
 format = '[$symbol$branch(:$remote_branch)]($style) '
 truncation_length = 10
 truncation_symbol = "..."
