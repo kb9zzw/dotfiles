@@ -132,7 +132,7 @@ format = "[$symbol $name ]($style)"
 
 [git_status]
 style = "bold 207"
-conficted = '󰉀'
+conflicted = '󰉀'
 ahead = ""
 behind = ""
 diverged = ""
