@@ -9,6 +9,8 @@ PKG_MGR=$(basename $(command -v yum) 2> /dev/null) ||
 PKG_MGR=$(basename $(command -v apt) 2> /dev/null) ||
 PKG_MGR=$(basename $(command -v pacman) 2> /dev/null) ||
 PKG_MGR=$(basename $(command -v emerge) 2> /dev/null) ||
+PKG_MGR=$(basename $(command -v apk) 2> /dev/null) ||
+PKG_MGR=$(basename $(command -v pkg) 2> /dev/null) ||
 PKG_MGR=""
 
 export PKG_MGR
@@ -22,97 +24,115 @@ fi
 export SUDO
 
 # Search
-pkg-search-pacman() { pacman -Ss $@; }
-pkg-search-dnf() { dnf search $@; }
-pkg-search-apt() { apt search $@; }
-pkg-search-zypper() { zypper search $@; }
+p-search-pacman() { pacman -Ss $@; }
+p-search-dnf() { dnf search $@; }
+p-search-apt() { apt search $@; }
+p-search-zypper() { zypper search $@; }
+p-search-apk() { apk search $@; }
+p-search-pkg() { pkg search $@; }
 
 # Add
-pkg-add-pacman() { $SUDO pacman -S $@; }
-pkg-add-dnf() { $SUDO dnf install  $@; }
-pkg-add-apt() { $SUDO apt install $@; }
-pkg-add-zypper() { $SUDO zypper install $@; }
+p-add-pacman() { $SUDO pacman -S $@; }
+p-add-dnf() { $SUDO dnf install  $@; }
+p-add-apt() { $SUDO apt install $@; }
+p-add-zypper() { $SUDO zypper install $@; }
+p-add-apk() { $SUDO apk add $@; }
+p-add-pkg() { $SUDO pkg install $@; }
 
 # Remove
-pkg-remove-pacman() { $SUDO pacman -Rs $@; }
-pkg-remove-dnf() { $SUDO dnf remove $@; }
-pkg-remove-apt() { $SUDO apt autoremove $@; }
-pkg-remove-zypper() { $SUDO zypper remove $@; }
-pkg-remove-emerge() { $SUDO emerge --depclean $@; }
+p-remove-pacman() { $SUDO pacman -Rs $@; }
+p-remove-dnf() { $SUDO dnf remove $@; }
+p-remove-apt() { $SUDO apt autoremove $@; }
+p-remove-zypper() { $SUDO zypper remove $@; }
+p-remove-emerge() { $SUDO emerge --depclean $@; }
+p-remove-apk() { $SUDO apk del $@; }
+p-remove-pkg() { $SUDO pkg remove $@; }
 
 # Cache Update
-pkg-update-pacman() { $SUDO pacman -Sy; }
-pkg-update-dnf() { $SUDO dnf check-update; }
-pkg-update-apt() { $SUDO apt update; }
-pkg-update-zypper() { $SUDO zypper refresh; }
-pkg-update-emerge() { $SUDO emerge --sync; }
+p-update-pacman() { $SUDO pacman -Sy; }
+p-update-dnf() { $SUDO dnf check-update; }
+p-update-apt() { $SUDO apt update; }
+p-update-zypper() { $SUDO zypper refresh; }
+p-update-emerge() { $SUDO emerge --sync; }
+p-update-apk() { $SUDO apk update; }
+p-update-pkg() { $SUDO pkg update; }
 
 # Upgrade
-pkg-upgrade-pacman() { $SUDO pacman -Syu; }
-pkg-upgrade-dnf() { $SUDO dnf upgrade; }
-pkg-upgrade-apt() { $SUDO apt upgrade; }
-pkg-upgrade-zypper() { $SUDO zypper update; }
-pkg-uprade-emerge() { $SUDO emerge -aUDN @world; }
+p-upgrade-pacman() { $SUDO pacman -Syu; }
+p-upgrade-dnf() { $SUDO dnf upgrade; }
+p-upgrade-apt() { $SUDO apt upgrade; }
+p-upgrade-zypper() { $SUDO zypper update; }
+p-uprade-emerge() { $SUDO emerge -aUDN @world; }
+p-upgrade-apk() { $SUDO apk upgrade; }
+p-upgrade-pkg() { $SUDO pkg upgrade; }
 
 # Clean
-pkg-clean-pacman() { $SUDO pacman -Sc; }
-pkg-clean-dnf() { $SUDO dnf clean all; }
-pkg-clean-apt() { $SUDO apt clean; }
-pkg-clean-zypper() { $SUDO zypper clean; }
-pkg-clean-emerge() { $SUDO eclean distfiles; }
+p-clean-pacman() { $SUDO pacman -Sc; }
+p-clean-dnf() { $SUDO dnf clean all; }
+p-clean-apt() { $SUDO apt clean; }
+p-clean-zypper() { $SUDO zypper clean; }
+p-clean-emerge() { $SUDO eclean distfiles; }
+p-clean-apk() { $SUDO apk cache --upgrade; }
+p-clean-pkg() { $SUDO pkg clean --all; }
 
 # Local query
-pkg-query-pacman() { pacman -Qi $1; }
-pkg-query-dnf() { dnf info installed $1; }
-pkg-query-apt() { aptitude show $1; }
-pkg-query-zypper() { zypper --no-remote info $1; }
-pkg-query-emerge() { emerge -ps $1; }
+p-info-pacman() { pacman -Qi $1; }
+p-info-dnf() { dnf info installed $1; }
+p-info-apt() { apt show $1; }
+p-info-zypper() { zypper --no-remote info $1; }
+p-info-emerge() { emerge -ps $1; }
+p-info-apk() { apk list --installed $1; }
+p-info-pkg() { pkg info $1; }
 
 # Remote query
-pkg-remote-pacman() { pacman -Si $1; }
-pkg-remote-dnf() { dnf info $1; }
-pkg-remote-apt() { apt-cache show $1; }
-pkg-remote-zypper() { zypper info $1; }
-pkg-remote-emerge() { emerge -pv $1; }
+p-remote-pacman() { pacman -Si $1; }
+p-remote-dnf() { dnf info $1; }
+p-remote-apt() { apt-cache show $1; }
+p-remote-zypper() { zypper info $1; }
+p-remote-emerge() { emerge -pv $1; }
+p-remote-apk() { apk list --available $1; }
+p-remote-pkg() { pkg rquery '%n %v\n%e' $1; }
 
 # Provides
-pkg-provides-pacman() { pacman -Ps $1; }
-pkg-provides-dnf() { dnf provides $1; }
-pkg-provides-apt() { apt-file search $1; }
-pkg-provides-zypper() { zypper search -f $1; }
-pkg-provides-emerge() { qfile $1; }
+p-provides-pacman() { pacman -Ps $1; }
+p-provides-dnf() { dnf provides $1; }
+p-provides-apt() { apt-file search $1; } # requires apt-file
+p-provides-zypper() { zypper search -f $1; }
+p-provides-emerge() { qfile $1; }
+p-provides-apk() { apk search -v "cmd:$1"; }
+p-provides-pkg() { pkg provides $1; } # requires pkg-provides plugin.  See https://github.com/rosorio/pkg-provides
 
 # Package handler
-pkg() {
+p() {
   local cmd=$1; shift
 
   case $cmd in
     "search")
-      pkg-search-$PKG_MGR $@
+      p-search-$PKG_MGR $@
       ;;
     "add" | "install")
-      pkg-add-$PKG_MGR $@
+      p-add-$PKG_MGR $@
       ;;
     "remove" | "uninstall")
-      pkg-remove-$PKG_MGR $@
+      p-remove-$PKG_MGR $@
       ;;
     "update" | "refresh")
-      pkg-update-$PKG_MGR
+      p-update-$PKG_MGR
       ;;
     "upgrade")
-      pkg-upgrade-$PKG_MGR
+      p-upgrade-$PKG_MGR
       ;;
     "clean")
-      pkg-clean-$PKG_MGR
+      p-clean-$PKG_MGR
       ;;
-    "query" | "info")
-      pkg-query-$PKG_MGR $1
+    "info" | "query")
+      p-info-$PKG_MGR $1
       ;;
     "remote" )
-      pkg-remote-$PKG_MGR $1
+      p-remote-$PKG_MGR $1
       ;;
     "provides" | "file")
-      pkg-provides-$PKG_MGR $1
+      p-provides-$PKG_MGR $1
       ;;
     *)
      exit 1
@@ -121,9 +141,8 @@ pkg() {
 }
 
 # some aliases
-alias p="pkg"
-alias u="pkg upgrade"
-alias uu="pkg update && pkg upgrade"
-alias i="pkg install"
-alias add="pkg install"
-alias remove="pkg remove"
+alias u="p upgrade"
+alias uu="p update && p upgrade"
+alias i="p install"
+alias add="p install"
+alias remove="p remove"
