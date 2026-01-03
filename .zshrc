@@ -44,6 +44,11 @@ if [ -f "$ZSH/oh-my-zsh.sh" ]; then
   ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 fi
 
+# Load mise
+if [[ -e "$HOME/.local/bin/mise" ]]; then
+  eval "$(~/.local/bin/mise activate zsh)"
+fi
+
 # source shell includes
 ZSH_INCLUDES=$HOME/.shell/includes
 while read -r file; do

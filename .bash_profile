@@ -12,6 +12,12 @@ case $- in
     fi
 esac
 
+# Load mise
+if [[ -e "$HOME/.local/bin/mise" ]]; then
+  eval "$(~/.local/bin/mise activate bash)"
+fi
+
+
 # Include bash config
 BASH_INCLUDES=~/.shell/includes
 while read -r file; do
@@ -24,8 +30,3 @@ for profile in $DOTFILES_PROFILE local; do
     . $HOME/.bash_profile.$profile
   fi
 done
-
-# Starship
-if command -v starship > /dev/null 2>&1; then
-  eval "$(starship init bash)"
-fi
