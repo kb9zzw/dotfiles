@@ -1,0 +1,6 @@
+#!/bin/bash
+
+if command -v starship >& /dev/null; then
+  shell=$(basename $SHELL)
+  eval "$(starship init $shell)"
+fi
