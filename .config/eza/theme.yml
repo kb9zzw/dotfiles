@@ -69,11 +69,12 @@ git_repo:
   git_dirty: {foreground: Yellow}
 
 security_context:
-  colon: {foreground: Default, is_dimmed: true}
-  user: {foreground: Yellow}
-  role: {foreground: Yellow}
-  typ: {foreground: Yellow}
-  range: {foreground: Yellow}
+  selinux:
+    colon: {foreground: Default, is_dimmed: true}
+    user: {foreground: Yellow}
+    role: {foreground: Yellow}
+    typ: {foreground: Yellow}
+    range: {foreground: Yellow}
 
 file_type:
   image: {foreground: "#d75f87"}
@@ -84,7 +85,7 @@ file_type:
   document: {foreground: Green}
   compressed: {foreground: Red}
   temp: {foreground: White}
-  compiled: {foreground: White}
+  compiled: {foreground: Yellow, is_bold: true}
   build: {foreground: White, is_underline: false, is_bold: false}
   source: {foreground: White, is_bold: false}
 
