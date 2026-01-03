@@ -1,4 +1,37 @@
 continuation_prompt = "[ ](bright-white) "
+
+format = """$username\
+$hostname\
+$shell\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_metrics\
+$git_status\
+$docker_context\
+$helm\
+$package\
+$c\
+$fortran\
+$golang\
+$java\
+$julia\
+$gradle\
+$nodejs\
+$perl\
+$php\
+$python\
+$rlang\
+$ruby\
+$rust\
+$terraform\
+$vagrant\
+$line_break\
+$container\
+$nix_shell\
+$character"""
+
 right_format = """$status"""
 
 [aws]
@@ -12,6 +45,7 @@ style = "bold fg:33"
 read_only = ""
 home_symbol = "󰜥 "
 truncation_symbol = "/"
+truncation_length = 3
 
 [username]
 show_always = true
@@ -52,6 +86,10 @@ style = "fg:73"
 symbol = " "
 style = "fg:69"
 
+[julia]
+symbol = " "
+style = "fg:60"
+
 [gradle]
 symbol = " "
 style = "fg:69"
@@ -80,6 +118,10 @@ style = "fg:60"
 symbol = " "
 style = "fg:99"
 
+[helm]
+symbol = " "
+style = "fg:250"
+
 [docker_context]
 symbol = "  "
 style = "bold fg:75"
@@ -87,11 +129,11 @@ style = "bold fg:75"
 [container]
 symbol = "󰆧"
 style = "fg:226"
-format = "[$symbol $name]($style)"
+format = "[$symbol $name ]($style)"
 
 [git_status]
 style = "bold 207"
-format = '([$all_status$ahead_behind]($style) )'
+format = '[$all_status$ahead_behind]($style) '
 
 [git_state]
 style = "bold 207"
@@ -102,6 +144,7 @@ style = "bold 207"
 [git_branch]
 style = "bold 207"
 symbol = " "
+format = '[$symbol$branch(:$remote_branch)]($style) '
 truncation_length = 10
 truncation_symbol = ""
 
@@ -115,8 +158,9 @@ nu_indicator = '󰰓'
 style = 'fg:243'
 
 [nix_shell]
-symbol = '󱄅 '
+symbol = '󱄅'
 style = 'fg:14'
+format = "[$symbol $state $name ]($style)"
 
 [vagrant]
 symbol = " "
