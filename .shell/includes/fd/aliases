@@ -1,5 +1,4 @@
-#!/bin/bash
-
+#
 # use fd instead of find if available
 # original find aliased as Find
 if command -v fd >& /dev/null; then

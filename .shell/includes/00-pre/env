@@ -1,4 +1,5 @@
-# Correct command spelling errors in zsh
+#
+## Correct command spelling errors in zsh
 if [ -n "$ZSH_NAME" ]
 then
   setopt correct

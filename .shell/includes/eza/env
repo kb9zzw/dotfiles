@@ -1,12 +1,4 @@
-# brighter blue directories
-# gray date field
-# purple git status
-# brighter blue for selinux user context
-#EZA_COLORS="di=1;38;5;33:Su=0;38;5;33:da=00:ga=00;38;5;207:gm=00;38;5;207:gd=00;38;5;207:gv=00;38;5;207:gt=00;38;5;207:gi=00;38;5;207:gc=00;38;5;207"
-
-#export EZA_COLORS
 #
-#\
-EZA_CONFIG_DIR=$HOME/.config/eza
-export EXA_CONFIG_DIR
+# eza configuration
+export EZA_CONFIG_DIR=$HOME/.config/eza
 

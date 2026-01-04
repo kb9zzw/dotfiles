@@ -1,4 +1,4 @@
-#!/bin/bash
+#
 
 # Use tldr instead of man if available
 # original man aliased as Man

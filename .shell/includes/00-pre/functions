@@ -1,5 +1,4 @@
-#!/bin/bash
-
+#
 # create a new script from a template
 new-script() {
   local SCRIPT_NAME=${1:-new-script.sh}

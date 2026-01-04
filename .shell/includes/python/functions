@@ -1,4 +1,4 @@
-#!/bin/bash
+#
 
 # Cleanup Python cache and bytecode
 pyclean() {
@@ -14,5 +14,5 @@ pyweb() {
   else
     port=$1
   fi
-  python -m SimpleHTTPServer ${port} 
+  python -m SimpleHTTPServer ${port}
 }

@@ -1,5 +1,4 @@
-#!/bin/bash
-
+#
 # usage: git-fix-author [old_email] [new_name] [new_email]
 git-fix-author() {
   OLD_EMAIL=$1

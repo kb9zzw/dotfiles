@@ -1,4 +1,5 @@
-# Set brew to arm64 for Apple Silicon
+#
+## Set brew to arm64 for Apple Silicon
 if [ "$(uname -m)" = "arm64" ]; then
   alias brew="arch -arm64 brew"
 fi
@@ -16,4 +17,3 @@ for TOOL in sed awk xargs find updatedb locate; do
     alias "$TOOL"="$BREW_PREFIX/bin/g$TOOL"
   fi
 done
-

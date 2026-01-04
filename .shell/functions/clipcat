@@ -1,4 +1,4 @@
-#!/bin/bash
+#
 
 # Cat a file and simultaneously copy its contents into the
 # clipboard

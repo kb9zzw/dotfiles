@@ -1,5 +1,4 @@
-#!/bin/bash
-
+#
 # decode error messages
 sts-decode() {
   msg=$1

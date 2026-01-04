@@ -1,4 +1,4 @@
-#!/bin/sh
+#
 
 # Check if is wsl
 uname -r | grep microsoft > /dev/null && WSL=1

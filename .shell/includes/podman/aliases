@@ -1,1 +1,3 @@
+#
+# alias docker to podman
 [ -e $HOME/.podman_is_docker ] && alias docker="podman"

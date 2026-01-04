@@ -1,4 +1,4 @@
-#!/bin/bash
+#
 
 # prefer neovim if available
 # original vi aliased as Vi

@@ -1,6 +1,6 @@
-#!/bin/bash
+#
 
-# docker aliased to nerdctl
+# alias docker to nerdctl
 nerdctl-is-docker() {
   rm -f $HOME/.podman-is-docker
   touch $HOME/.nerdctl-is-docker
@@ -16,14 +16,14 @@ nrmall() { nerdctl rm $* $(nerdctl ps -q -a); }
 # Remove all images
 nrmiall() { nerdctl rmi $* $(nerdctl images -q); }
 
-# Cleanup 
-nclean() { 
+# Cleanup
+nclean() {
   nerdctl rm $(nerdctl ps -q -a)
   nerdctl volume rm $(nerdctl volume ls -q)
 }
 
 # Reclaim everything
-nprune() { 
+nprune() {
   # containers
   nerdctl rm -f $(nerdctl ps -q -a)
 

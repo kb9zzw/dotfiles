@@ -1,3 +1,19 @@
-#!/bin/bash
+#
 
+# fzf environment settings
 export FZF_DEFAULT_OPTS="--height 40% --reverse"
+
+# Load fzf
+shell=$(basename $SHELL)
+
+case $shell in
+  bash)
+    eval "$(fzf --bash)"
+    ;;
+  zsh)
+    source <(fzf --zsh)
+    ;;
+  fish)
+    fzf --fish | source
+    ;;
+esac

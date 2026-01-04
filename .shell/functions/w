@@ -1,4 +1,4 @@
-#!/bin/sh
+#
 
 # This lets you quickly jump into a workspace directory
 #
@@ -6,7 +6,7 @@
 #
 #   w <tab>
 #
-# ... to autocomplete on all projects in the directories specified in the 
+# ... to autocomplete on all projects in the directories specified in the
 # _w completion definition file
 
 cd "$WORKSPACE/$1"

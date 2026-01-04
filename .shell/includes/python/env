@@ -1,4 +1,4 @@
-#!/bin/bash
+#
 
 if [[ $OSTYPE == darwin* ]]; then
   # Sets up python to use homebrew tcl-tk libs

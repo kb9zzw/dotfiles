@@ -1,4 +1,4 @@
-#!/bin/bash
+#
 
 # use zoxide for cd if available
 # original cd aliased as Cd

@@ -1,5 +1,5 @@
-#!/bin/bash
-
+#
+## dotfiles manager function
 dot() {
   if [[ $1 == update ]]; then
     git --git-dir=$HOME/.dotfiles --work-tree=$HOME pull origin

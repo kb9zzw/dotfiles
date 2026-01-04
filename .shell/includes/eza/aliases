@@ -1,4 +1,5 @@
-# use eza instead of ls if available
+#
+## use eza instead of ls if available
 # original ls aliased as Ls
 
 if command -v eza >& /dev/null; then

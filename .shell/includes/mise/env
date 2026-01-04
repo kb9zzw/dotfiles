@@ -1,5 +1,4 @@
-#!/bin/bash
-
+#
 # Load mise
 if [[ -e "$HOME/.local/bin/mise" ]]; then
   shell=$(basename $SHELL)
