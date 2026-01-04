@@ -1,16 +1,20 @@
 #!/bin/env bash
 
 # preferred shell
-case $- in
-  *i*)
-    # Interactive session
-    # Try switching to zsh
-    zsh=$(command -v zsh)
-    if [ -z "$ZSH_VERSION" ] && [ -x "$zsh" ]; then
-        export SHELL=$zsh
-        exec $zsh -l
-    fi
-esac
+
+if [ -n "$PREFERRED_SHELL" ] && [ -x "$PREFERRED_SHELL" ]; then
+   exec $PREFERRED_SHELL -l
+fi
+
+#case $- in
+#  *i*)
+#    # Interactive session
+#    # Try switching to zsh
+#    zsh=$(command -v zsh)
+#    if [ "$USE_PREFERRED_SHELL" ] && [ -z "$ZSH_VERSION" ] && [ -x "$zsh" ] ; then
+#        exec $zsh -l
+#    fi
+#esac
 
 # Load mise
 if [[ -e "$HOME/.local/bin/mise" ]]; then

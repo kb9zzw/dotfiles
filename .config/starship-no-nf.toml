@@ -1,6 +1,7 @@
 format = """$username\
 $hostname\
-$shell\
+${env_var.MYSHELL}\
+$shlvl\
 $directory\
 $git_branch\
 $git_commit\
@@ -55,6 +56,20 @@ format = "[$user]($style)"
 ssh_only = false
 format = "[@](fg:11)[$hostname](bold fg:10) "
 trim_at = "."
+
+[env_var.MYSHELL]
+disabled = false
+default = '?'
+variable = "MYSHELL"
+style = "fg:243"
+format = "[$env_value ]($style)"
+
+[shlvl]
+disabled = false
+symbol = '^'
+threshold = 2
+style = 'bold yellow'
+format = '[$symbol$shlvl]($style) '
 
 [character]
 success_symbol = "[>](bold green)"
@@ -158,15 +173,6 @@ symbol = "[on](fg:250) "
 format = '[$symbol$branch(:$remote_branch)]($style) '
 truncation_length = 10
 truncation_symbol = "..."
-
-[shell]
-disabled = false
-fish_indicator = 'fsh'
-powershell_indicator = 'pwsh'
-zsh_indicator = 'zsh'
-bash_indicator = 'bash'
-nu_indicator = 'nu'
-style = 'fg:243'
 
 [nix_shell]
 symbol = 'nix'

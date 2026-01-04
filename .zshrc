@@ -2,6 +2,7 @@ export ZSH="$HOME/.oh-my-zsh"
 
 # we're zsh
 export MYSHELL='zsh'
+export MYSHELL_SYMBOL="󰰸"
 
 # dotfiles settings
 if [ -f "$HOME/.dotfiles_settings" ]; then

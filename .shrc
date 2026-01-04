@@ -8,19 +8,9 @@
 #
 
 # set preferred shell
-
-# try zsh first
-zsh=$(command -v zsh)
-if [ -z "$ZSH_VERSION" ] && [ -x "$zsh" ]; then
-  SHELL=$zsh
-  export SHELL
-  exec $zsh -l
+#
+if [ -n "$PREFERRED_SHELL" ] && [ -x "$PREFERRED_SHELL" ]
+then
+  exec $PREFERRED_SHELL -l
 fi
 
-# try bash second
-bash=$(command -v bash)
-if [ -z "$BASH" ] && [ -x "$bash" ]; then
-  SHELL=$bash
-  export SHELL
-  exec $bash -l
-fi
