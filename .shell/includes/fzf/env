@@ -3,10 +3,7 @@
 # fzf environment settings
 export FZF_DEFAULT_OPTS="--height 40% --reverse"
 
-# Load fzf
-shell=$(basename $SHELL)
-
-case $shell in
+case $MYSHELL in
   bash)
     eval "$(fzf --bash)"
     ;;

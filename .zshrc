@@ -1,5 +1,8 @@
 export ZSH="$HOME/.oh-my-zsh"
 
+# we're zsh
+export MYSHELL='zsh'
+
 # dotfiles settings
 if [ -f "$HOME/.dotfiles_settings" ]; then
   source "$HOME/.dotfiles_settings"

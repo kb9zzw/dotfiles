@@ -1,6 +1,5 @@
 #
 # Load mise
 if [[ -e "$HOME/.local/bin/mise" ]]; then
-  shell=$(basename $SHELL)
-  eval "$(~/.local/bin/mise activate $shell)"
+  eval "$($HOME/.local/bin/mise activate $MYSHELL)"
 fi

@@ -17,6 +17,9 @@ if [ -f /etc/bashrc ]; then
     . /etc/bashrc
 fi
 
+# we're bash
+export MYSHELL='bash'
+
 # Source dotfiles settings
 if [ -f "$HOME/.dotfiles_settings" ]; then
   . $HOME/.dotfiles_settings

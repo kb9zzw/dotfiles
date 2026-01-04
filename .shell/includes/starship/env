@@ -2,6 +2,5 @@
 
 # initialize starship
 if command -v starship >& /dev/null; then
-  shell=$(basename $SHELL)
-  eval "$(starship init $shell)"
+  eval "$(starship init $MYSHELL)"
 fi
