@@ -1,7 +1,36 @@
 #
 
 # fzf environment settings
-export FZF_DEFAULT_OPTS="--height 40% --reverse"
+
+FZF_OPTS_BASE="
+  --height=33%
+  --layout='reverse'
+  --border='rounded'
+  --border-label='fzf'
+  --border-label-pos='0'
+  --preview-window='border-rounded'
+  --color=fg:#8d8d8d,fg+:#ffffff,bg:#000000,bg+:#262626
+  --color=hl:#a0d3ff,hl+:#0087ff,info:#ffff00,marker:#0087ff
+  --color=prompt:#ff0000,spinner:#0087ff,pointer:#0087ff,header:#0087ff
+  --color=border:#262626,label:#8d8d8d,query:#8d8d8d"
+
+export FZF_OPTS_NF="
+  $FZF_OPTS_BASE
+  --scrollbar='│'
+  --prompt=' '
+  --marker=''
+  --pointer=''
+  --separator=''"
+
+export FZF_OPTS_NO_NF="
+  $FZF_OPTS_BASE
+  --scrollbar='|'
+  --prompt='> '
+  --marker='+'
+  --pointer='>'
+  --separator='-'"
+
+export FZF_DEFAULT_OPTS=$FZF_OPTS_NF
 
 case $MYSHELL in
   bash)

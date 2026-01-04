@@ -1,0 +1,20 @@
+# Toggle personalization features to use non-nerdfont glyphs
+
+# disable nerdfonts
+no-nf() {
+  # starship
+  export STARSHIP_CONFIG=~/.config/starship-no-nf.toml
+
+  # fzf
+  export FZF_DEFAULT_OPTS=$FZF_OPTS_NO_NF
+}
+
+# enable nerdfonts
+nf() {
+
+  # starship
+  export STARSHIP_CONFIG=~/.config/starship.toml
+
+  # fzf
+  export FZF_DEFAULT_OPTS=$FZF_OPTS_NF
+}
