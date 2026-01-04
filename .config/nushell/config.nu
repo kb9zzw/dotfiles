@@ -18,7 +18,7 @@
 #     config nu --doc | nu-highlight | less -R
 
 $env.MYSHELL = 'nu'
-$env.MYSHELL_SYMBOL = '󰰓'
+$env.MYSHELL_SYMBOL = ''
 
 # starship
 mkdir ($nu.data-dir | path join "vendor/autoload")
