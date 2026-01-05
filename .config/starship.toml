@@ -11,7 +11,6 @@ $git_status\
 $docker_context\
 $package\
 $c\
-$fortran\
 $golang\
 $java\
 $julia\
@@ -79,9 +78,9 @@ error_symbol = "[](bold fg:160)"
 symbol = " "
 style = "fg:149"
 
-[fortran]
-symbol = " "
-style = "fg:149"
+#[fortran]
+#symbol = " "
+#style = "fg:149"
 
 [python]
 symbol = "󰌠 "
