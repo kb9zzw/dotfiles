@@ -1,4 +1,0 @@
-#
-# Prefer nvim for default editor
-command -v nvim &> /dev/null && EDITOR="nvim" || EDITOR="vim"
-export EDITOR

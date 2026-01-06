@@ -9,7 +9,7 @@ function! SourceIfExists(file)
 endfunction
 
 " profile-specific config
-let g:profile = $DOTFILES_PROFILE
+let g:profile = $VIM_PROFILE
 
 " load profile-specific config
 call SourceIfExists('~/.vim/settings/'.g:profile.'.vim')
