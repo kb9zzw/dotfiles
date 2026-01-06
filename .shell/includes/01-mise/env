@@ -1,5 +1,5 @@
 #
 # Load mise
-if [ -e "$HOME/.local/bin/mise" ]; then
-  eval "$($HOME/.local/bin/mise activate $MYSHELL)"
+if command -v mise >& /dev/null; then
+  eval "mise activate $MYSHELL)"
 fi
