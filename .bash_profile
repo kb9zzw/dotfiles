@@ -8,4 +8,4 @@ export MYSHELL_SYMBOL="󰯮"
 BASH_INCLUDES=~/.shell/includes
 while read -r file; do
   source "$file"
-done < <(find ${BASH_INCLUDES} -type f)
+done < <(find ${BASH_INCLUDES} -type f | sort)
