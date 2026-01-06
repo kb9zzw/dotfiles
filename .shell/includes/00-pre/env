@@ -61,3 +61,7 @@ fi
 if [ -e "/usr/local/opt/gnu-sed/libexec/gnubin" ]; then
   export PATH="/usr/local/opt/gnu-sed/libexec/gnubin:${PATH}"
 fi
+
+# PATH
+PATH=$HOME/.bin:$HOME/.local/bin:$PATH
+export PATH

@@ -60,3 +60,21 @@ pw1() {
 pw2() {
   pwgen -cns1 ${1:26} ${2:1}
 }
+
+# add elements to path
+path-append() {
+  for ARG in "$@"; do
+    if [ -d "$ARG" ] && [[ ":$PATH:" != *":$ARG:$"* ]]; then
+      PATH=${PATH:+"$PATH:"}$ARG
+    fi
+  done
+}
+
+path-prepend() {
+  for ARG in "$@"; do
+    if [ -d "$ARG" ] && [[ ":$PATH:" != *":$ARG:$"* ]]; then
+      PATH=$ARG${PATH:+":$PATH"}
+    fi
+  done
+}
+
