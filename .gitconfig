@@ -1,6 +1,6 @@
 [core]
   editor = vim
-  excludesFile = $HOME/.gitignore
+  excludesFile = ~/.gitignore
   autocrlf = input
 [push]
   default = matching
@@ -89,7 +89,6 @@
   name = 'kb9zzw'
   email = 'kb9zzw@lunabotic.com'
 [include]
-  path = "$HOME/.gitconfig.local"
-[includeIf "gitdir:$HOME/work"]
-  path = "$HOME/work/.gitconfig"
-
+  path = "~/.gitconfig.local"
+[include]
+  path = "~/work/.gitconfig"
