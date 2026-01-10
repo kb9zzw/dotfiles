@@ -11,16 +11,23 @@ Function install() {
     dotfiles config --local core.sparseCheckout true
     dotfiles config --local status.showUntrackedFiles no
     $NoSparse = @"
+*
 !LICENSE
 !README.md
 !install*
 !dotfiles.*cfg
+!Library/*
+!.shell/*
 !.b*
-!.s*
 !.z*
 "@
-    Write-Output $NoSparse > $HOME\.dotfiles\info\sparse-checkout
+    Set-Content $HOME\.dotfiles\info\sparse-checkout $NoSparse -Encoding Ascii
+#Write-Output $NoSparse > $HOME\.dotfiles\info\sparse-checkout -Encoding Ascii
+    #    Set-Content $HOME\.dotfiles\info\sparse-checkout "*" -Encoding Ascii
     dotfiles checkout -f
+
+    # install fonts
+    Copy-Item -Path $HOME\.local\share\fonts\*.ttf %localappdata% -Force
 
     #    Copy-Item -Path "$HOME\.profile.ps1" -Destination "$profile" -Force
   }

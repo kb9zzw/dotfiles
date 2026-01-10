@@ -46,6 +46,6 @@ Files that are specific for MacOSX are excluded from other operating systems usi
 
 On occasion, some local settings may be desired outside of version control.  These can be added to the following files:
 
-* `.bashrc.local` - Local Bash includes.
-* `.zshrc.local` - Local ZSH includes.
+* `.bashrc.[pre|post]` - Local Bash includes, either before or after definitions in `.bashrc`
+* `.zshrc.[pre|post]` - Local ZSH includes, either before or after definitions in `.zshrc`
 * `.gitconfig.local` - Local Git Configuration

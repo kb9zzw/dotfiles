@@ -1,0 +1,84 @@
+{
+    "ace": {
+        "folds": {
+            "json()": []
+        },
+        "customSyntax": {
+            "json()": "javascript"
+        },
+        "scrolltop": {
+            "json()": 0
+        },
+        "scrollleft": {
+            "json()": 0
+        },
+        "selection": {
+            "start": {
+                "row": {
+                    "json()": 0
+                },
+                "column": {
+                    "json()": 0
+                }
+            },
+            "end": {
+                "row": {
+                    "json()": 0
+                },
+                "column": {
+                    "json()": 0
+                }
+            },
+            "isBackwards": {
+                "json()": false
+            }
+        },
+        "options": {
+            "guessTabSize": {
+                "json()": true
+            },
+            "useWrapMode": {
+                "json()": false
+            },
+            "wrapToView": {
+                "json()": true
+            }
+        },
+        "firstLineState": {
+            "json()": 0
+        },
+        "@fontFamily": "SpaceMono Nerd Font Mono",
+        "@fontSize": 14
+    },
+    "filter": {
+        "json()": false
+    },
+    "title": {
+        "json()": "user.settings"
+    },
+    "tooltip": {
+        "json()": "~/.c9/user.settings"
+    },
+    "undoManager": {
+        "mark": {
+            "json()": -1
+        },
+        "position": {
+            "json()": -1
+        },
+        "stack": {
+            "json()": []
+        }
+    },
+    "timestamp": {
+        "json()": 1767644051162
+    },
+    "hash": {
+        "json()": "43a85fe36dd9fb296256550017e5ecb4d9621625"
+    },
+    "terminal": {
+        "@fontfamily": "SpaceMono Nerd Font Mono",
+        "@fontsize": 14,
+        "@scrollback": 100000
+    }
+}

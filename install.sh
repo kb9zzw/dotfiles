@@ -43,6 +43,7 @@ install() {
 !install*
 !dotfiles.*cfg
 !WindowsPowerShell*
+!AppData*
 !**/*.ps1
 EOF
 

@@ -1,4 +1,4 @@
 #
 
-# path
-export PATH=$HOME/bin:$HOME/.local/bin:${PATH}
+# ensure local paths
+path-prepend $HOME/bin $HOME/.local/bin

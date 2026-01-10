@@ -12,6 +12,27 @@ export PAGER='less -rFX'
 
 # Set UTF8
 export LANG='en_US.UTF-8'
+export LC_ALL='en_US.UTF-8'
+export LC_CTYPE='en_US.UTF-8'
+if [ -e "/usr/lib/locale/locale-archive" ]; then
+  export LOCALE_ARCHIVE=/usr/lib/locale/locale-archive
+fi
+
+# Editor
+if command -v nvim >& /dev/null; then
+  alias vim="nvim"
+  alias vi="nvim"
+  EDITOR=nvim
+elif command -v vim >& /dev/null; then
+  alias vi="vim"
+  EDITOR=vim
+else
+  EDITOR=vi
+fi
+export EDITOR
+
+# vim profile
+export VIM_PROFILE=default
 
 # Colorized less
 export LSCOLORS="exfxcxdxbxegedabagacad"
@@ -28,12 +49,19 @@ fi
 # CDPATH
 export CDPATH=.
 
-# Add work to cdpath
-if [ -e "${HOME}/work" ]; then
-  export CDPATH="${CDPATH}:${HOME}/work"
+# Workspace
+export WORKSPACE=$HOME/work
+
+# Add workspace to cdpath
+if [ -e "$WORKSPACE" ]; then
+  export CDPATH="${CDPATH}:${WORKSPACE}"
 fi
 
 # prefer GNU sed on Mac
 if [ -e "/usr/local/opt/gnu-sed/libexec/gnubin" ]; then
   export PATH="/usr/local/opt/gnu-sed/libexec/gnubin:${PATH}"
 fi
+
+# PATH
+PATH=$HOME/.bin:$HOME/.local/bin:$PATH
+export PATH

@@ -1,23 +1,15 @@
-export ZSH="$HOME/.oh-my-zsh"
 
 # we're zsh
 export MYSHELL='zsh'
 export MYSHELL_SYMBOL="󰰸"
 
-# dotfiles settings
-if [ -f "$HOME/.dotfiles_settings" ]; then
-  source "$HOME/.dotfiles_settings"
-fi
-export DOTFILES_PROFILE=${DOTFILES_PROFILE:-default}
-
-export LC_CTYPE=en_US.UTF-8
-export LC_ALL=en_US.UTF-8
-if [ -e "/usr/lib/locale/locale-archive" ]; then
-  export LOCALE_ARCHIVE=/usr/lib/locale/locale-archive
+# Load any local pre-init definitions
+if [ -e "$HOME/.zshrc.pre" ]; then
+  source $HOME/.zshrc.pre
 fi
 
-# Workspaces
-export WORKSPACE=$HOME/work
+# Where is omz?
+export ZSH="$HOME/.oh-my-zsh"
 
 # No beeps
 unsetopt BEEP
@@ -26,35 +18,30 @@ unsetopt BEEP
 autoload -U compinit
 compinit -u
 
-# function path
+# Autoload functions
 fpath=($HOME/.shell/functions $fpath)
 autoload -U $HOME/.shell/functions/*(:t)
-
-# Include local definitions, if available
-for profile in $DOTFILES_PROFILE local; do
-  if [ -f "$HOME/.zshrc.$profile" ]; then
-    source "$HOME/.zshrc.$profile"
-  fi
-done
 
 # Load oh-my-zsh
 if [ -f "$ZSH/oh-my-zsh.sh" ]; then
   plugins=(
     zsh-autosuggestions
-    fzf
+    #fzf
   )
   source $ZSH/oh-my-zsh.sh
 
   ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 fi
 
-# Load mise
-if [[ -e "$HOME/.local/bin/mise" ]]; then
-  eval "$(~/.local/bin/mise activate zsh)"
-fi
-
 # source shell includes
 ZSH_INCLUDES=$HOME/.shell/includes
 while read -r file; do
+  # debug...
+  #echo $file
   source "$file"
-done < <(find ${ZSH_INCLUDES} -type f)
+done < <(find ${ZSH_INCLUDES} -type f | sort)
+
+# Load any post-init definitions
+if [ -e "$HOME/.zshrc.post" ]; then
+  source $HOME/.zshrc.post
+fi

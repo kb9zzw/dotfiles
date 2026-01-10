@@ -89,7 +89,6 @@
   name = 'kb9zzw'
   email = 'kb9zzw@lunabotic.com'
 [include]
-  path = ~/.gitconfig.local
-[includeIf "gitdir:$HOME/work"]
-  path = "$HOME/work/.gitconfig"
-
+  path = "~/.gitconfig.local"
+[include]
+  path = "~/work/.gitconfig"
