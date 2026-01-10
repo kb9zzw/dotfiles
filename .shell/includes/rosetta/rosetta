@@ -11,6 +11,7 @@ PKG_MGR=$(basename $(command -v pacman) 2> /dev/null) ||
 PKG_MGR=$(basename $(command -v emerge) 2> /dev/null) ||
 PKG_MGR=$(basename $(command -v apk) 2> /dev/null) ||
 PKG_MGR=$(basename $(command -v pkg) 2> /dev/null) ||
+PKG_MGR=$(basename $(command -v zypper) 2> /dev/null) ||
 PKG_MGR=""
 
 export PKG_MGR
@@ -28,6 +29,7 @@ p-search-pacman() { pacman -Ss $@; }
 p-search-dnf() { dnf search $@; }
 p-search-apt() { apt search $@; }
 p-search-zypper() { zypper search $@; }
+p-search-emerge() { emerge --search $@; }
 p-search-apk() { apk search $@; }
 p-search-pkg() { pkg search $@; }
 
@@ -38,6 +40,7 @@ p-add-apt() { $SUDO apt install $@; }
 p-add-zypper() { $SUDO zypper install $@; }
 p-add-apk() { $SUDO apk add $@; }
 p-add-pkg() { $SUDO pkg install $@; }
+p-add-emerge() { $SUDO emerge $@; }
 
 # Remove
 p-remove-pacman() { $SUDO pacman -Rs $@; }
@@ -59,7 +62,7 @@ p-update-pkg() { $SUDO pkg update; }
 
 # Upgrade
 p-upgrade-pacman() { $SUDO pacman -Syu; }
-p-upgrade-dnf() { $SUDO dnf upgrade; }
+p-upgrade-dnf() { $SUDO dnf update; }
 p-upgrade-apt() { $SUDO apt upgrade; }
 p-upgrade-zypper() { $SUDO zypper update; }
 p-uprade-emerge() { $SUDO emerge -aUDN @world; }
