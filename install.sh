@@ -42,6 +42,7 @@ install() {
 !README.md
 !install*
 !dotfiles.*cfg
+!WindowsPowerShell*
 !**/*.ps1
 EOF
 

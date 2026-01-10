@@ -22,7 +22,7 @@ Function install() {
     Write-Output $NoSparse > $HOME\.dotfiles\info\sparse-checkout
     dotfiles checkout -f
 
-    Copy-Item -Path "$HOME\.profile.ps1" -Destination "$profile" -Force
+    #    Copy-Item -Path "$HOME\.profile.ps1" -Destination "$profile" -Force
   }
 }
 
