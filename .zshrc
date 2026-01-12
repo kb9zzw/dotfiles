@@ -36,8 +36,10 @@ fi
 # source shell includes
 ZSH_INCLUDES=$HOME/.shell/includes
 while read -r file; do
+  # debug...
+  #echo $file
   source "$file"
-done < <(find ${ZSH_INCLUDES} -type f)
+done < <(find ${ZSH_INCLUDES} -type f | sort)
 
 # Load any post-init definitions
 if [ -e "$HOME/.zshrc.post" ]; then

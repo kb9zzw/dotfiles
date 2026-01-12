@@ -1,0 +1,7 @@
+#
+
+# use duf instead of df
+if command -v duf >& /dev/null; then
+  alias Df="df" # og df
+  alias df="duf"
+fi

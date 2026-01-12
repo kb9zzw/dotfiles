@@ -42,6 +42,8 @@ install() {
 !README.md
 !install*
 !dotfiles.*cfg
+!Dccuments*
+!AppData*
 !**/*.ps1
 EOF
 

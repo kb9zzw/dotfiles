@@ -13,6 +13,10 @@ if command -v eza >& /dev/null; then
   alias lm="eza -lg -s modified -r --git --color=auto --icons=auto"
   alias lc="eza -lg -s created -r --git --color=auto --icons=auto"
   alias lz="eza -lgZ -s created -r --git --color=auto --icons=auto"
+
   # plain ls
   alias lsp="eza --color=never --icons=never"
+
+  # tree replacement
+  alias tree='eza --tree --color=auto --icons=auto'
 fi
