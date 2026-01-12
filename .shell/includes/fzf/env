@@ -2,8 +2,8 @@
 
 # fzf environment settings
 
-# look for fzf in the usual spots
-path-prepend $HOME/.local/bin $HOME/.fzf/bin $HOME/.nix-profile/bin
+# look for fzf in the usual spots, most specific is last
+path-prepend $HOME/.nix-profile/bin $HOME/.fzf/bin $HOME/.local/bin
 
 if command -v bat >& /dev/null; then
   PREVIEW_FILE="bat --style=numbers --color=always --line-range :100 {}"
