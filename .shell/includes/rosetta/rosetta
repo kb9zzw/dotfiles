@@ -62,12 +62,12 @@ p-update-pkg() { $SUDO pkg update; }
 
 # Upgrade
 p-upgrade-pacman() { $SUDO pacman -Syu; }
-p-upgrade-dnf() { $SUDO dnf update; }
-p-upgrade-apt() { $SUDO apt upgrade; }
-p-upgrade-zypper() { $SUDO zypper update; }
+p-upgrade-dnf() { $SUDO dnf update -y; }
+p-upgrade-apt() { $SUDO apt upgrade -y; }
+p-upgrade-zypper() { $SUDO zypper update -y; }
 p-uprade-emerge() { $SUDO emerge -aUDN @world; }
-p-upgrade-apk() { $SUDO apk upgrade; }
-p-upgrade-pkg() { $SUDO pkg upgrade; }
+p-upgrade-apk() { $SUDO apk upgrade -y; }
+p-upgrade-pkg() { $SUDO pkg upgrade -y; }
 
 # Clean
 p-clean-pacman() { $SUDO pacman -Sc; }
@@ -145,7 +145,7 @@ p() {
 
 # some aliases
 alias u="p upgrade"
-alias uu="p update && p upgrade"
+alias uu="p update; p upgrade"
 alias i="p install"
 alias add="p install"
 alias remove="p remove"
